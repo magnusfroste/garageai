@@ -16,6 +16,9 @@ services:
     command:
       - "--log.level=INFO"
       - "--accesslog=true"
+      # Keep only the client program name (User-Agent) in the access log; every other header,
+      # Authorization included, stays dropped. Used to see what refused or abusive accounts run.
+      - "--accesslog.fields.headers.names.User-Agent=keep"
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--providers.docker.network=garageai_proxy"
