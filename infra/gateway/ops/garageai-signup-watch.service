@@ -1,0 +1,7 @@
+[Unit]
+Description=GarageAI signup watch: new accounts and what new keys did, to Telegram
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/garageai-signup-watch
