@@ -1,0 +1,10 @@
+[Unit]
+Description=GarageAI signup watch, four times a day (06, 12, 18, 24 Swedish time)
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:00:00 Europe/Stockholm
+RandomizedDelaySec=2m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
