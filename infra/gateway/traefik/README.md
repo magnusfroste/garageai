@@ -197,7 +197,14 @@ sudo rm /var/backups/garageai/netbird-*.tgz
 sudo docker volume ls -q | grep '^netbird_' | xargs -r sudo docker volume rm
 sudo docker network rm netbird_netbird 2>/dev/null || true
 sudo rm -f /opt/garageai/litellm/*.pre-traefik /opt/garageai/ops/*.pre-traefik
+# leftovers of the host client and its apt source (the profile holds the old peer's WireGuard key)
+sudo rm -rf /var/lib/netbird /etc/netbird
+sudo rm -f /etc/apt/sources.list.d/netbird.list /etc/apt/keyrings/netbird-archive-keyring.gpg /usr/share/keyrings/netbird-archive-keyring.gpg
+# older compose copies; the backup directory is root-only, so the glob must run as root
+sudo sh -c 'rm -f /var/backups/garageai/netbird-*'
 ```
+
+Done on the gateway 2026-12-07.
 
 ### 11. DNS
 
