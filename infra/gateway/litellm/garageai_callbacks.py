@@ -684,6 +684,37 @@ def neutral_auth_error(exception):
     return HTTPException(status_code=401, detail=detail)
 
 
+PORTAL_URL = "https://app.garageai.eu"
+
+
+def budget_error(exception):
+    """A budget 402 that tells the buyer what to do, instead of LiteLLM's "Budget has been
+    exceeded! Current cost: 0, Max budget: 0". A new account starts at 0 until it claims its
+    starter credit in the portal (Turnstile), and on 2026-12-09 two new accounts called the API
+    first and got only that line. Status (402) and error type stay LiteLLM's; None for anything
+    that is not a budget error."""
+    if not isinstance(exception, litellm.BudgetExceededError):
+        return None
+    entity = str(getattr(exception, "entity_type", "") or "").lower()
+    try:
+        max_budget = float(getattr(exception, "max_budget", None) or 0)
+    except (TypeError, ValueError):
+        max_budget = 0.0
+    if entity == "key":
+        message = f"This key's credit limit is reached. Raise or remove the limit for the key at {PORTAL_URL}."
+    elif entity in ("user", "") and max_budget <= 0:
+        message = (f"This account has no credits yet. New accounts can claim free starter credit at {PORTAL_URL} "
+                   "(sign in and press \"Claim credit\"), or add credits there.")
+    else:
+        message = f"This account is out of credits. Add credits at {PORTAL_URL}."
+    replacement = litellm.BudgetExceededError(
+        current_cost=getattr(exception, "current_cost", 0), max_budget=getattr(exception, "max_budget", 0),
+        message=message, llm_provider=getattr(exception, "llm_provider", None),
+        entity_type=getattr(exception, "entity_type", None), entity_id=getattr(exception, "entity_id", None))
+    replacement.status_code = getattr(exception, "status_code", replacement.status_code)
+    return replacement
+
+
 UPSTREAM_ERROR_MAX = 500  # characters of a runtime's own reason we pass on
 _ADDRESS = re.compile(r"\b[a-z][a-z0-9+.-]*://\S+"                       # any URL
                       r"|\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b"             # IPv4, with port
@@ -1336,6 +1367,9 @@ class GarageAICallbacks(CustomLogger):
         neutral = neutral_auth_error(original_exception)
         if neutral is not None:
             return neutral
+        budget = budget_error(original_exception)
+        if budget is not None:
+            return budget
         if isinstance(original_exception, (ContextLengthExceeded, ModelTemporarilyUnavailable, ModelNotFound, HTTPException)):
             return None
         away = provider_unavailable(original_exception, request_data)

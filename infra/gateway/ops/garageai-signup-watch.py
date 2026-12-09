@@ -4,7 +4,7 @@ keys did, so a bot wave (2026-11-28, 12-01, 12-02: accounts farmed for starter c
 within hours instead of days.
 
 Sources, no personal data in the message:
-  - portal ops-summary (buyers.total, buyers.new_24h): counts only;
+  - portal ops-summary (buyers.total, buyers.new_24h, starter_credit claimed/refused in 24 h): counts only;
   - gateway Postgres: LiteLLM users created in the window, requests and spend by users created
     within 48 h, refused (402) requests;
   - Traefik access log: the programs (User-Agent) that called /v1 from new users' time window.
@@ -54,10 +54,11 @@ def portal_counts(env):
                                  headers={"x-gateway-key": env.get("GARAGEAI_GATEWAY_KEY", ""), "User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
-            b = json.load(r).get("buyers") or {}
-            return b.get("total"), b.get("new_24h")
+            data = json.load(r)
+            b = data.get("buyers") or {}
+            return b.get("total"), b.get("new_24h"), data.get("starter_credit")
     except Exception:  # noqa: BLE001 - the note says the portal did not answer
-        return None, None
+        return None, None, None
 
 
 def gateway_facts():
@@ -113,7 +114,7 @@ def html(s):
 
 def main():
     env = load_env("/etc/garageai/gateway-health.env")
-    total, new_24h = portal_counts(env)
+    total, new_24h, credit = portal_counts(env)
     g = gateway_facts()
     n402, agents = refused_402()
     warn = []
@@ -128,6 +129,11 @@ def main():
     lines += [f"• {html(w)}" for w in warn]
     portal = f"{new_24h} new in 24 h, {total} total" if total is not None else "portal did not answer"
     lines.append(f"Accounts: {portal}")
+    if isinstance(credit, dict):
+        # A new account gets nothing until it presses "Claim credit"; refusals say why it did not get it.
+        reasons = ", ".join(f"{k} {v}" for k, v in sorted((credit.get("refused_by_reason_24h") or {}).items(), key=lambda kv: -kv[1]) if v)
+        lines.append(f"Starter credit, 24 h: {credit.get('claimed_24h', 0)} claimed, {credit.get('refused_24h', 0)} refused"
+                     + (f" ({html(reasons)})" if reasons else ""))
     lines.append(f"Gateway, last {WINDOW_H} h: {g['new_users']} new users; accounts &lt;48 h old made "
                  f"{g['reqs']} requests ({g['failed']} failed), {g['tokens']} tokens, {g['spend']:.4f} USD")
     if g["models"]:

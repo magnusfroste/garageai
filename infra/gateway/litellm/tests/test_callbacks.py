@@ -336,6 +336,17 @@ check("auth: expired key", _na(Exception("Authentication Error - Expired Key. Ke
 check("auth: budget is not touched", _na(Exception("Budget has been exceeded! Key=key (sk-...ab)")), None)
 check("auth: other errors untouched", _na(Exception("No deployments available for selected model")), None)
 
+_be = cb.budget_error
+_b0e = litellm.BudgetExceededError(current_cost=0, max_budget=0, entity_type="user", entity_id="u")
+_b0e.status_code = 402  # budget_exceeded_status_code in config.yaml
+_b0 = _be(_b0e)
+check("budget: new account points to starter credit", ("starter credit" in _b0.message, "app.garageai.eu" in _b0.message, _b0.status_code), (True, True, 402))
+check("budget: keeps LiteLLM's type", isinstance(_b0, litellm.BudgetExceededError), True)
+check("budget: spent account says add credits", "out of credits" in _be(litellm.BudgetExceededError(current_cost=5.1, max_budget=5, entity_type="user")).message, True)
+check("budget: key limit named", "key's credit limit" in _be(litellm.BudgetExceededError(current_cost=1, max_budget=1, entity_type="key")).message, True)
+check("budget: no numbers or LiteLLM wording", "Max budget" in _b0.message or "Current cost" in _b0.message, False)
+check("budget: other errors untouched", (_be(Exception("Budget has been exceeded!")), _be(cb.ContextLengthExceeded("x"))), (None, None))
+
 # Upstream 4xx texts as they reached buyers on 2026-11-25 (garage names, paths and hosts made up).
 _up = cb.clean_upstream_error
 _sgl = litellm.BadRequestError(
