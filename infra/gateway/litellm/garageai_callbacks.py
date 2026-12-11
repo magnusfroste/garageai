@@ -135,10 +135,36 @@ def _add_missing_items(node):
             _add_missing_items(value)
 
 
+# Image, audio and file parts: what the model sees is the picture, not its base64. Counting the base64 as
+# text made one 1440x900 screenshot "600k tokens" and the pre-call check refused it (2026-12-11, Hermes
+# computer use); the model itself prefills it as ~1,100 tokens. Each such part counts as MEDIA_TOKENS.
+MEDIA_TYPES = {"image_url", "input_image", "image", "image_file", "input_audio", "audio", "file", "input_file",
+               "document", "video_url"}
+MEDIA_TOKENS = 1600  # a generous price for one picture (Qwen-VL: a 1456 px screenshot is ~1,500 tokens)
+
+
+def _is_media(node):
+    return isinstance(node, dict) and node.get("type") in MEDIA_TYPES
+
+
+def _media_parts(node):
+    """How many image/audio/file parts a request part holds, in any of the three API formats."""
+    if _is_media(node):
+        return 1
+    if isinstance(node, dict):
+        return sum(_media_parts(value) for value in node.values())
+    if isinstance(node, list):
+        return sum(_media_parts(value) for value in node)
+    return 0
+
+
 def _strings(node, out):
-    """Every text string in a request part, in any of the three API formats."""
+    """Every text string in a request part, in any of the three API formats. Media parts are skipped:
+    their base64 is not prompt text (see MEDIA_TOKENS)."""
     if isinstance(node, str):
         out.append(node)
+    elif _is_media(node):
+        return
     elif isinstance(node, dict):
         for key, value in node.items():
             if key not in SKIP_KEYS:
@@ -149,11 +175,12 @@ def _strings(node, out):
 
 
 def _count_input(data):
-    parts = []
+    parts, media = [], 0
     for key in ("system", "messages", "input", "instructions", "tools"):
         if data.get(key) is not None:
             _strings(data[key], parts)
-    return litellm.token_counter(text="\n".join(parts)) if parts else 0
+            media += _media_parts(data[key])
+    return (litellm.token_counter(text="\n".join(parts)) if parts else 0) + media * MEDIA_TOKENS
 
 
 def _requested_output(data):
@@ -432,12 +459,13 @@ def conversation_key(model_group, messages, kwargs):
 
 
 def estimate_tokens(messages, kwargs):
-    parts = []
+    parts, media = [], _media_parts(messages)
     _strings(messages, parts)
     for key in ("system", "tools"):
         if (kwargs or {}).get(key) is not None:
             _strings(kwargs[key], parts)
-    return int(sum(len(p) for p in parts) / CHARS_PER_TOKEN)
+            media += _media_parts(kwargs[key])
+    return int(sum(len(p) for p in parts) / CHARS_PER_TOKEN) + media * MEDIA_TOKENS
 
 
 def choose_deployments(deployments, prompt_tokens, conv, now=None):

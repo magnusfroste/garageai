@@ -100,6 +100,20 @@ check("sticky: too many new tokens, normal rules", ch([prov, dgx], 300000, conv,
 cb.remember(conv, "gone", 158000, now=3000.0)
 check("sticky: deployment not healthy, normal rules", ch([prov, dgx], 20000, conv, 3010.0)[0], ["prov", "dgx"])
 check("estimate: chars / 3.3", cb.estimate_tokens([{"role": "user", "content": "x" * 3300}], {}), 1000)
+big = "data:image/png;base64," + "A" * 1300000  # a 1440x900 screenshot as Hermes computer use sends it
+shot = {"role": "tool", "tool_call_id": "t", "content": [{"type": "text", "text": "x" * 3300},
+                                                        {"type": "image_url", "image_url": {"url": big}}]}
+check("estimate: an image is MEDIA_TOKENS, not its base64", cb.estimate_tokens([shot], {}), 1000 + cb.MEDIA_TOKENS)
+check("estimate: responses input_image too", cb.estimate_tokens(
+    [{"role": "user", "content": [{"type": "input_image", "image_url": big}]}], {}), cb.MEDIA_TOKENS)
+anth = {"role": "user", "content": [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": "A" * 1300000}},
+                                    {"type": "text", "text": "what is this?"}]}
+check("estimate: anthropic base64 image too", cb.estimate_tokens([anth], {}), int(len("what is this?") / 3.3) + cb.MEDIA_TOKENS)
+n = cb._count_input({"messages": [shot, anth]})
+check("count: two screenshots stay far under a 249k window", 2 * cb.MEDIA_TOKENS < n < 2 * cb.MEDIA_TOKENS + 2000, True)
+parts = []
+cb._strings([shot], parts)
+check("strings: no base64 in the text (conversation key, counts)", any("base64" in p for p in parts), False)
 
 
 # ---- rule 8: my machine
