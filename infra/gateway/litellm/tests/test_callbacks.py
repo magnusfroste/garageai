@@ -345,6 +345,11 @@ check("budget: keeps LiteLLM's type", isinstance(_b0, litellm.BudgetExceededErro
 check("budget: spent account says add credits", "out of credits" in _be(litellm.BudgetExceededError(current_cost=5.1, max_budget=5, entity_type="user")).message, True)
 check("budget: key limit named", "key's credit limit" in _be(litellm.BudgetExceededError(current_cost=1, max_budget=1, entity_type="key")).message, True)
 check("budget: no numbers or LiteLLM wording", "Max budget" in _b0.message or "Current cost" in _b0.message, False)
+from fastapi import HTTPException as _HE  # noqa: E402
+from litellm.proxy.auth.auth_exception_handler import _as_proxy_exception as _ape  # noqa: E402
+check("budget: an HTTPException, so LiteLLM takes it", isinstance(_b0, _HE), True)
+_pe = _ape(_b0)
+check("budget: client sees budget_exceeded, 402, our text", (_pe.type, str(_pe.code), "starter credit" in _pe.message), ("budget_exceeded", "402", True))
 check("budget: other errors untouched", (_be(Exception("Budget has been exceeded!")), _be(cb.ContextLengthExceeded("x"))), (None, None))
 
 # Upstream 4xx texts as they reached buyers on 2026-11-25 (garage names, paths and hosts made up).

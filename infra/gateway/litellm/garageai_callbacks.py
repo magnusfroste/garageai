@@ -687,6 +687,27 @@ def neutral_auth_error(exception):
 PORTAL_URL = "https://app.garageai.eu"
 
 
+class BudgetMessage(HTTPException, litellm.BudgetExceededError):
+    """LiteLLM only takes a failure hook's answer when it is an HTTPException, and turns that into
+    an auth_error; as a BudgetExceededError too, it keeps LiteLLM's "budget_exceeded" type and the
+    402 (docs/keys-api.md) with our text."""
+
+    def __init__(self, original, message):
+        status_code = getattr(original, "status_code", None) or 402
+        HTTPException.__init__(self, status_code=status_code, detail=message)
+        self.message = message
+        self.current_cost = getattr(original, "current_cost", 0)
+        self.max_budget = getattr(original, "max_budget", 0)
+        self.llm_provider = getattr(original, "llm_provider", "") or ""
+        self.entity_type = getattr(original, "entity_type", None)
+        self.entity_id = getattr(original, "entity_id", None)
+        self.category = getattr(original, "category", None)
+        self.rate_limit_type = getattr(original, "rate_limit_type", None)
+
+    def __str__(self):
+        return self.message
+
+
 def budget_error(exception):
     """A budget 402 that tells the buyer what to do, instead of LiteLLM's "Budget has been
     exceeded! Current cost: 0, Max budget: 0". A new account starts at 0 until it claims its
@@ -707,12 +728,7 @@ def budget_error(exception):
                    "(sign in and press \"Claim credit\"), or add credits there.")
     else:
         message = f"This account is out of credits. Add credits at {PORTAL_URL}."
-    replacement = litellm.BudgetExceededError(
-        current_cost=getattr(exception, "current_cost", 0), max_budget=getattr(exception, "max_budget", 0),
-        message=message, llm_provider=getattr(exception, "llm_provider", None),
-        entity_type=getattr(exception, "entity_type", None), entity_id=getattr(exception, "entity_id", None))
-    replacement.status_code = getattr(exception, "status_code", replacement.status_code)
-    return replacement
+    return BudgetMessage(exception, message)
 
 
 UPSTREAM_ERROR_MAX = 500  # characters of a runtime's own reason we pass on
