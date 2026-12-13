@@ -91,6 +91,27 @@ func (r tierRow) hf() string {
 	return r.Repo + ":" + strings.TrimSuffix(r.File, ".gguf")
 }
 
+// fetchable: -hf can name the file. A tag is matched against a .gguf file's stem; a file in a
+// subdirectory or with another ending (unsloth's Mainline_Support/*.gguf_file, Runner 1.22.0)
+// cannot be picked that way, so Door does not recommend it.
+func (r tierRow) fetchable() bool {
+	return strings.HasSuffix(r.File, ".gguf") && !strings.Contains(r.File, "/")
+}
+
+// minGB: the smallest file recommended. Runner validates tiny models too (SmolLM2-135M, 1.18.0);
+// they run, but are no product for a buyer, so a machine that only fits one gets the fallback.
+const minGB = 0.8
+
+// shortQuant names a quantization in a few words. Runner describes some files at length (how a
+// selective mix was made, 1.24.0); the operator sees the first clause, or the file's stem.
+func (r tierRow) shortQuant() string {
+	q := r.Quantization
+	if len(q) <= 60 {
+		return q
+	}
+	return strings.TrimSuffix(r.File[strings.LastIndex(r.File, "/")+1:], ".gguf")
+}
+
 // cpuMaxGB: the largest file recommended on the CPU. Decode there is bounded by memory bandwidth
 // over the file size: a 7 GB file reads at most about 5 tokens/s on a laptop's dual-channel RAM, a
 // 5.3 GB one about 7, so Granite 4.2 8B is preferred over Gemma 4 12B (Runner 1.15.0 passes both).
@@ -104,11 +125,11 @@ func validatedModel(backend string, budgetGB float64) (Model, bool) {
 	key := strings.ToLower(backend)
 	var fit []tierRow
 	for _, r := range tierRows {
-		if _, ok := r.Pass[key]; !ok || !r.chatModel() || !r.sellable() {
+		if _, ok := r.Pass[key]; !ok || !r.chatModel() || !r.sellable() || !r.fetchable() {
 			continue
 		}
 		gb := float64(r.Bytes) / 1e9
-		if gb*1.2+1 > budgetGB || (key == "cpu" && gb > cpuMaxGB) {
+		if gb < minGB || gb*1.2+1 > budgetGB || (key == "cpu" && gb > cpuMaxGB) {
 			continue
 		}
 		fit = append(fit, r)
@@ -128,7 +149,7 @@ func validatedModel(backend string, budgetGB float64) (Model, bool) {
 	if r.tools() {
 		why += "; it calls tools, which agents need"
 	}
-	return Model{HF: r.hf(), Name: fmt.Sprintf("%s (%s)", r.Model, r.Quantization), SizeGB: roundGB(float64(r.Bytes) / 1e9), Why: why, Tools: r.tools()}, true
+	return Model{HF: r.hf(), Name: fmt.Sprintf("%s (%s)", r.Model, r.shortQuant()), SizeGB: roundGB(float64(r.Bytes) / 1e9), Why: why, Tools: r.tools()}, true
 }
 
 func roundGB(v float64) float64 { return float64(int(v*10+0.5)) / 10 }

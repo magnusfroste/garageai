@@ -1,5 +1,5 @@
 {
- "source": "Joakimpalm-Zen/xyntetik-runner docs/model-tiers.json at v1.16.0 (tier1 and tier2, single-file rows with a recorded pass, passing backends only; licence and whether the row's claim says it fails the fidelity bar)",
+ "source": "Joakimpalm-Zen/xyntetik-runner docs/model-tiers.json at v1.25.0 (tier1 and tier2, single-file rows with a recorded pass, passing backends only; licence and whether the row's claim says it fails the fidelity bar)",
  "schema": "xyntetik.runner.model-tiers.v1",
  "rows": [
   {
@@ -63,14 +63,14 @@
    "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -86,23 +86,23 @@
    "fails_fidelity": false,
    "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
    "file": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
-   "bytes": 6180446208,
-   "sha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+   "bytes": 6180446624,
+   "sha256": "813360d24b7a366bd376f6ad479d4064d33c00568a9ca69eee514832f31f6514",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-12-10",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.0"
+     "runner_version": "1.24.0"
     },
     "cuda": {
-     "date": "2026-11-03",
+     "date": "2026-12-10",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.12.0"
+     "runner_version": "1.24.0"
     },
     "metal": {
-     "date": "2026-10-29",
+     "date": "2026-12-10",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.0"
+     "runner_version": "1.24.0"
     }
    }
   },
@@ -189,14 +189,14 @@
    "sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.0"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -216,14 +216,14 @@
    "sha256": "fb66ad5750680c77c76b9dc095961375f14fc88ba15fd5fc084ef6e6701bad77",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -243,9 +243,9 @@
    "sha256": "5fcc2428c325e8b2035d280ff28c4c659ea240ce317a9536f230acfc352b79d1",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
-     "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "date": "2026-11-21",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.21.0"
     }
    }
   },
@@ -266,9 +266,9 @@
    "sha256": "873df48dd3ecf205f73c29716e80fbe766e4202ef4ed394b2c24607a8628458f",
    "pass": {
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -288,16 +288,16 @@
    "sha256": "89e31f13400bac27b888f10bab02ff4d8da1f8610fa078dc32f9f3f0d2b6f6c9",
    "pass": {
     "cuda": {
-     "date": "2026-10-24",
+     "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.5.1"
+     "runner_version": "1.24.0"
     }
    }
   },
   {
    "id": "xyntetik-kvist-14b-bf16",
    "model": "Xyntetik-Kvist-14B",
-   "tier": "tier1",
+   "tier": "tier2",
    "quantization": "BF16",
    "features": [
     "text"
@@ -319,7 +319,7 @@
   {
    "id": "xyntetik-kvist-14b-q8_0",
    "model": "Xyntetik-Kvist-14B",
-   "tier": "tier1",
+   "tier": "tier2",
    "quantization": "Q8_0",
    "features": [
     "text"
@@ -341,7 +341,7 @@
   {
    "id": "xyntetik-kvist-14b-q5_0-mix",
    "model": "Xyntetik-Kvist-14B",
-   "tier": "tier1",
+   "tier": "tier2",
    "quantization": "Q5_0 mix",
    "features": [
     "text"
@@ -354,16 +354,16 @@
    "sha256": "37af54b4cef4445bbbf23e8fbf0ceec8dc9b01b38dab0dc7f9e2bd2fd79f3a56",
    "pass": {
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
   {
    "id": "xyntetik-kvist-14b-iq4_nl-mix",
    "model": "Xyntetik-Kvist-14B",
-   "tier": "tier1",
+   "tier": "tier2",
    "quantization": "IQ4_NL mix",
    "features": [
     "text"
@@ -376,14 +376,14 @@
    "sha256": "c74b27a5a39c894c4d1a1a2ae140de0cee125fc5cc9a7c96db9b7355bf8709a3",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -447,19 +447,19 @@
    "sha256": "16ffaa2ea568e7a0c9b5c6ddbd39a376879f9ac007861334974de39f4cc52e3f",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-11-03",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.12.0"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-23",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.5.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -479,14 +479,14 @@
    "sha256": "d3224286484df1ae79c2b74d2a0913e1bbb5a364b0dd7c1061c95fa97ee608d7",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -594,21 +594,21 @@
    "sha256": "b9d21e525d91b20a1fc3437cf34c7ecfa03afda722d960b95bcfd113f2b7ea02",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
   {
    "id": "qwen3-4b-runner-tooluse-lora",
    "model": "Qwen3-4B Runner ToolUse",
-   "tier": "tier2",
+   "tier": "tier1",
    "quantization": "adapter (F32/F16 LoRA tensors)",
    "features": [
     "adapters"
@@ -621,19 +621,19 @@
    "sha256": "ea38f80c33d381c9aa62c874920d2fa058dd307e7186e9b7c347d782f35b88e4",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
-     "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-28",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -653,16 +653,16 @@
    "sha256": "cd2f837a63f0b6ea1d951976e161fc40648932ffaf59194aed3557175638000b",
    "pass": {
     "cpu": {
-     "date": "2026-10-24",
+     "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.5.1"
+     "runner_version": "1.24.0"
     }
    }
   },
   {
    "id": "qwen3-4b-q4_k_m-bartowski",
    "model": "Qwen3-4B",
-   "tier": "tier2",
+   "tier": "tier1",
    "quantization": "Q4_K_M (bartowski)",
    "features": [
     "text"
@@ -675,19 +675,469 @@
    "sha256": "fbe1d5edd4ce802ae3ae7c7e4ab7d09789d697fdac1fc7929f8df4ca3c41bae3",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-28",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.0"
+     "runner_version": "1.22.0"
+    }
+   }
+  },
+  {
+   "id": "mistral-7b-instruct-v0.3-q8_0",
+   "model": "Mistral-7B-Instruct-v0.3 (Mistral AI)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (bartowski, importance matrix recorded; Q8_0 does not use it)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+   "file": "Mistral-7B-Instruct-v0.3-Q8_0.gguf",
+   "bytes": 7702565088,
+   "sha256": "404857e776114baada71a08ebd3bba79d721ec7fca99705e7e7b892ae8bc583f",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "mistral-7b-instruct-v0.3-q4_k_m",
+   "model": "Mistral-7B-Instruct-v0.3 (Mistral AI)",
+   "tier": "tier2",
+   "quantization": "Q4_K_M (bartowski, importance matrix)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+   "file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+   "bytes": 4372812000,
+   "sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "smollm2-135m-instruct-q8_0",
+   "model": "SmolLM2-135M-Instruct (Hugging Face)",
+   "tier": "tier1",
+   "quantization": "Q8_0 (bartowski, importance matrix recorded; Q8_0 does not use it)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+   "file": "SmolLM2-135M-Instruct-Q8_0.gguf",
+   "bytes": 144811360,
+   "sha256": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
+    },
+    "cuda": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
+    }
+   }
+  },
+  {
+   "id": "smollm2-1.7b-instruct-q8_0",
+   "model": "SmolLM2-1.7B-Instruct (Hugging Face)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (bartowski, importance matrix recorded; Q8_0 does not use it)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+   "file": "SmolLM2-1.7B-Instruct-Q8_0.gguf",
+   "bytes": 1820414944,
+   "sha256": "0c6e8955788b1253f418c354a4bdc4cf507b8cfe49c48bb10c7c58ae713cfa2a",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    }
+   }
+  },
+  {
+   "id": "smollm2-1.7b-instruct-q4_k_m",
+   "model": "SmolLM2-1.7B-Instruct (Hugging Face)",
+   "tier": "tier2",
+   "quantization": "Q4_K_M (bartowski, importance matrix)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+   "file": "SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+   "bytes": 1055609824,
+   "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    }
+   }
+  },
+  {
+   "id": "stablelm-2-1.6b-chat-q8_0",
+   "model": "StableLM 2 1.6B Chat (Stability AI)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (mradermacher)",
+   "features": [
+    "text"
+   ],
+   "licence": "stability-ai-non-commercial-research-community",
+   "fails_fidelity": false,
+   "repo": "mradermacher/stablelm-2-1_6b-chat-GGUF",
+   "file": "stablelm-2-1_6b-chat.Q8_0.gguf",
+   "bytes": 1751882848,
+   "sha256": "70fa97127815cffc3e5dd004976c8986fca1011c74bb8fd581c784cdc00b9760",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "qwen2.5-1.5b-instruct-q8_0-bartowski",
+   "model": "Qwen2.5-1.5B-Instruct (Qwen)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (bartowski, importance matrix recorded; Q8_0 does not use it)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+   "file": "Qwen2.5-1.5B-Instruct-Q8_0.gguf",
+   "bytes": 1646573312,
+   "sha256": "7185d306cf45956c8c017cd0d3b05ecc6bc18b3ea8eb5c240dce40e87563db7f",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "qwen2.5-1.5b-instruct-q8_0",
+   "model": "Qwen2.5-1.5B-Instruct (Qwen)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (the publisher's, no importance matrix)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+   "file": "qwen2.5-1.5b-instruct-q8_0.gguf",
+   "bytes": 1894532128,
+   "sha256": "d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "phi-3.5-mini-instruct-q8_0",
+   "model": "Phi-3.5-mini-instruct (Microsoft)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (bartowski, importance matrix recorded; Q8_0 does not use it)",
+   "features": [
+    "text"
+   ],
+   "licence": "mit",
+   "fails_fidelity": false,
+   "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+   "file": "Phi-3.5-mini-instruct-Q8_0.gguf",
+   "bytes": 4061222688,
+   "sha256": "76fbf02f6fe92af57dbd818409bc8a0240026f1f3609bb405c3be94c973fb823",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "phi-3.5-mini-instruct-q4_k_m",
+   "model": "Phi-3.5-mini-instruct (Microsoft)",
+   "tier": "tier2",
+   "quantization": "Q4_K_M (bartowski, importance matrix)",
+   "features": [
+    "text"
+   ],
+   "licence": "mit",
+   "fails_fidelity": false,
+   "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+   "file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+   "bytes": 2393232672,
+   "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "apertus-8b-instruct-2509-q8_0",
+   "model": "Apertus-8B-Instruct-2509 (Swiss AI)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (bartowski, importance matrix)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/swiss-ai_Apertus-8B-Instruct-2509-GGUF",
+   "file": "swiss-ai_Apertus-8B-Instruct-2509-Q8_0.gguf",
+   "bytes": 8565372288,
+   "sha256": "68a9d338961e9cc47362649e703fd67b4f4eb616a16d97b9c2c458aea4e3db7a",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    },
+    "cuda": {
+     "date": "2026-11-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    }
+   }
+  },
+  {
+   "id": "apertus-8b-instruct-2509-q4_k_m",
+   "model": "Apertus-8B-Instruct-2509 (Swiss AI)",
+   "tier": "tier2",
+   "quantization": "Q4_K_M (bartowski, importance matrix)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "bartowski/swiss-ai_Apertus-8B-Instruct-2509-GGUF",
+   "file": "swiss-ai_Apertus-8B-Instruct-2509-Q4_K_M.gguf",
+   "bytes": 5057885568,
+   "sha256": "5901007f15aec9aabeea401cbe65559671166fc851bbdf8c26f56c2b61e9cd1d",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    },
+    "cuda": {
+     "date": "2026-11-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    }
+   }
+  },
+  {
+   "id": "apertus-v1.5-8b-text-q8_0",
+   "model": "Apertus v1.5 8B (Swiss AI), a third party's text-only extraction",
+   "tier": "tier2",
+   "quantization": "Q8_0 (andreasmartin)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "andreasmartin/apertus-v1.5-8b-text-Q8_0-GGUF",
+   "file": "apertus-v1.5-8b-text-q8_0.gguf",
+   "bytes": 8567121856,
+   "sha256": "dea904ad80cd725ec89962abae464477f5d8114d1f4377514f381f7dc2ed202d",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.17.0"
+    }
+   }
+  },
+  {
+   "id": "granite-4.0-h-micro-q8_0",
+   "model": "Granite 4.0 H Micro (IBM)",
+   "tier": "tier2",
+   "quantization": "Q8_0 (IBM)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "ibm-granite/granite-4.0-h-micro-GGUF",
+   "file": "granite-4.0-h-micro-Q8_0.gguf",
+   "bytes": 3397676704,
+   "sha256": "a009111abf2865b7aad1e66326a6c772cddc29bccd22898f470292068b27bb59",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    }
+   }
+  },
+  {
+   "id": "granite-4.0-h-micro-q4_k_m-unsloth",
+   "model": "Granite 4.0 H Micro (IBM)",
+   "tier": "tier2",
+   "quantization": "Q4_K_M (unsloth, importance matrix)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "unsloth/granite-4.0-h-micro-GGUF",
+   "file": "granite-4.0-h-micro-Q4_K_M.gguf",
+   "bytes": 1942564800,
+   "sha256": "1f21ba20ca249f6de1b7fcc436d95bba80a11d40060532bf6eb0c6a9e54e5d28",
+   "pass": {
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    },
+    "cpu": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
+    },
+    "cuda": {
+     "date": "2026-11-13",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.18.0"
     }
    }
   },
@@ -707,14 +1157,14 @@
    "sha256": "0bb743311ee5d58eeeeff67d42d0e62a52347539e825ceb320d1a2178003f47b",
    "pass": {
     "cpu": {
-     "date": "2026-11-06",
+     "date": "2026-11-21",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.14.0"
+     "runner_version": "1.21.0"
     },
     "cuda": {
-     "date": "2026-11-06",
+     "date": "2026-11-21",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.14.0"
+     "runner_version": "1.21.0"
     }
    }
   },
@@ -864,6 +1314,11 @@
      "date": "2026-11-03",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.12.0"
+    },
+    "cuda": {
+     "date": "2026-11-11",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.16.0"
     }
    }
   },
@@ -928,14 +1383,14 @@
    "sha256": "eef2968c238a80d49d340430f22410ea3db9934ad1c6fdb233a503cbf9a9b54e",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -960,9 +1415,9 @@
      "runner_version": "1.7.1"
     },
     "cuda": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -981,10 +1436,59 @@
    "bytes": 22421827488,
    "sha256": "0f111a0d49777a2a0178758b1aee14e5365c495987499401ef3ebe87754322a8",
    "pass": {
+    "cuda": {
+     "date": "2026-11-11",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.16.0"
+    },
     "cpu": {
      "date": "2026-11-05",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.13.0"
+    }
+   }
+  },
+  {
+   "id": "nemotron-3.5-bolt-74b-a9b-24gb",
+   "model": "NVIDIA Nemotron 3.5 Bolt-74B-A9B (NVIDIA)",
+   "tier": "tier2",
+   "quantization": "NVIDIA's 24GB GGUF: routed and shared experts IQ2_XXS, Mamba-2 projections NVFP4 with per-tensor scales, attention, latent projections, embeddings and head Q8_0",
+   "features": [
+    "text"
+   ],
+   "licence": "openmdw-1.1",
+   "fails_fidelity": false,
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+   "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+   "bytes": 22018326528,
+   "sha256": "91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-11",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.16.0"
+    }
+   }
+  },
+  {
+   "id": "nemotron-3.5-super-vl-120b-a12b-q4_0",
+   "model": "NVIDIA Nemotron 3.5 Super VL-120B-A12B (NVIDIA)",
+   "tier": "tier2",
+   "quantization": "Q4_0 (ggml-org's automatic conversion)",
+   "features": [
+    "text"
+   ],
+   "licence": "openmdw-1.1",
+   "fails_fidelity": false,
+   "repo": "ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+   "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_0.gguf",
+   "bytes": 71933775840,
+   "sha256": "502276c53b8e0173bfdabf3c06071631197eadd8beef44d0e69d1fba36d15e72",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-10",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.16.0"
     }
    }
   },
@@ -1004,14 +1508,14 @@
    "sha256": "ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.0"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1085,19 +1589,19 @@
    "sha256": "c5415f8989bf88a8288f1b55a3cc371af53c07b0faa220a63bd7a990cfaba078",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1117,19 +1621,19 @@
    "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
    "pass": {
     "cpu": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-29",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1329,9 +1833,9 @@
    "sha256": "f6b981dcb86917fa463f78a362320bd5e2dc45445df147287eedb85e5a30d26a",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1351,9 +1855,14 @@
    "sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1373,14 +1882,14 @@
    "sha256": "4bca6f18c73f72270c7a20c2ea2bea581de8246e318714277120369d34048c81",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1400,9 +1909,9 @@
    "sha256": "be036a757295e550098b85e13f6af2735d0fa73b41e1156a40c7d8e8e32a5766",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1422,9 +1931,14 @@
    "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1444,9 +1958,9 @@
    "sha256": "4923ec14f06b968b74d663e5949867d2d9c3bf13a20b8be1a9f9af39989b2bb0",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1488,19 +2002,19 @@
    "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.9.0"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.9.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1520,19 +2034,19 @@
    "sha256": "adfcfa19a4ed6a5985da8bf565fe15f8e1a7e131d79bae2d19d48d1c40109428",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.9.0"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.9.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1552,19 +2066,19 @@
    "sha256": "741fb9ad263956c003883cb7caddeb14b4dfb9b4b67b5414ad12967e965dd547",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1584,19 +2098,19 @@
    "sha256": "78bff592aeba235c767c93a0bda5870d5a4a8dca21c2a2d502930dd3078c79f2",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     },
     "cuda": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.7.1"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1616,9 +2130,9 @@
    "sha256": "5a98a289aba5c8c99ef05c9261287f19e8f586fd679bab45b632eb86b47809bf",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1638,9 +2152,9 @@
    "sha256": "eb89c15a0ae9712be2ee462bf43802de14200f20f93b73da6eb68c2ebdd28e4e",
    "pass": {
     "cpu": {
-     "date": "2026-10-30",
+     "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
-     "runner_version": "1.8.0"
+     "runner_version": "1.22.0"
     }
    }
   },
@@ -1709,14 +2223,14 @@
    "sha256": "78a1a180db56416782f71cd7e019ea3d7227cf11a918de9ca1d50f038caba0ec",
    "pass": {
     "cpu": {
-     "date": "2026-11-04",
+     "date": "2026-12-10",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.12.0"
+     "runner_version": "1.24.0"
     },
     "cuda": {
-     "date": "2026-11-05",
+     "date": "2026-11-11",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.13.0"
+     "runner_version": "1.16.0"
     }
    }
   },
@@ -1736,14 +2250,188 @@
    "sha256": "3f634b8f08f4ef1039389e51989c77cce7f4ba22472f1493076c4f979dd417b9",
    "pass": {
     "cpu": {
-     "date": "2026-11-04",
+     "date": "2026-12-10",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.12.0"
+     "runner_version": "1.24.0"
     },
     "cuda": {
-     "date": "2026-11-05",
+     "date": "2026-11-11",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.13.0"
+     "runner_version": "1.16.0"
+    }
+   }
+  },
+  {
+   "id": "inkling-2-mini-ud-q8_k_xl",
+   "model": "Inkling 2 Mini (Thinking Machines Lab)",
+   "tier": "tier2",
+   "quantization": "the publisher's NVFP4 experts (layers 0 to 19) and MXFP8 as BF16 (20 to 23), BF16 elsewhere: the checkpoint bit for bit (unsloth's Mainline_Support layout)",
+   "features": [
+    "text",
+    "tools"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "file": "Mainline_Support/Inkling-2-Mini-UD-Q8_K_XL.gguf_file",
+   "bytes": 22867452896,
+   "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-26",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.22.0"
+    },
+    "cuda": {
+     "date": "2026-11-26",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.22.0"
+    }
+   }
+  },
+  {
+   "id": "inkling-2-mini-ud-q4_k_xl",
+   "model": "Inkling 2 Mini (Thinking Machines Lab)",
+   "tier": "tier2",
+   "quantization": "the publisher's NVFP4 experts (layers 0 to 19), Q8_0 elsewhere (unsloth's Mainline_Support layout)",
+   "features": [
+    "text",
+    "tools"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "file": "Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file",
+   "bytes": 17629760736,
+   "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-26",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.22.0"
+    },
+    "cuda": {
+     "date": "2026-11-26",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.22.0"
+    }
+   }
+  },
+  {
+   "id": "inkling-2-mini-selective-q6_k-expnvfp4-mix",
+   "model": "Inkling 2 Mini (Thinking Machines Lab)",
+   "tier": "tier1",
+   "quantization": "Runner's selective rewrite (--rewrite --type-plan --type-plan-strict --imatrix, commit 5bb81dec, binary 9295c1d5...): 33/40 publisher NVFP4 expert stacks kept byte for byte (20 down blk 0-19, 13 gate_up blk 5 and 8-19), 7 gate_up stacks (blk 0-4, 6-7) IQ3_XXS with per-expert .scale folded and omitted, 8 tail stacks (blk 20-23) IQ4_NL, 144 dense attention + token_embd + output Q6_K, 144 loop gates BF16 (kept); importance matrix sha256 780f78dd... (not published)",
+   "features": [
+    "text",
+    "tools"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "Joakimpalm-Zen/Inkling-2-Mini-selective-Q6_K-expNVFP4-mix-GGUF",
+   "file": "Inkling-2-Mini-selective-q6_k-expnvfp4-mix.gguf",
+   "bytes": 14299713856,
+   "sha256": "440c53de85df306dd379e896ea3c43702124fa0d7f60cd66db382b4ab40e50ae",
+   "pass": {
+    "cpu": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
+    },
+    "cuda": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
+    }
+   }
+  },
+  {
+   "id": "inkling-2-mini-selective-q6_k-expiq3_xxs-mix",
+   "model": "Inkling 2 Mini (Thinking Machines Lab)",
+   "tier": "tier1",
+   "quantization": "Three stages. Stage 1, Runner's selective rewrite on the released 1.23.0 Linux binary (sha256 6c6c090b...): --rewrite --type-plan plan.json (published, sha256 850fec88...) --type-plan-strict --imatrix (sha256 780f78dd..., not published): 146 dense attention + token_embd + output Q6_K, 24 gate_up stacks IQ3_XXS (per-expert .scale folded and omitted for the 20 the parent stores in NVFP4), 4 down stacks (blk 20-23) IQ4_NL, every other tensor as the parent stores it (20 NVFP4 down stacks blk 0-19 and their .scale, 176 BF16 incl. 144 loop gates). Stages 2-3, outside Runner (code not public yet): the block scales of the 24 IQ3_XXS gate_up and 4 IQ4_NL down stacks refit against each expert's outputs on recorded inputs, and the IQ3_XXS gate_up codes searched by greedy coordinate descent against the same output error; the other 696 of 724 tensors are stage 1's byte for byte. 724 tensors: F32 354, BF16 176, Q6_K 146, IQ3_XXS 24, NVFP4 20, IQ4_NL 4.",
+   "features": [
+    "text",
+    "tools"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "Joakimpalm-Zen/Inkling-2-Mini-selective-Q6_K-expIQ3_XXS-mix-GGUF",
+   "file": "Inkling-2-Mini-selective-q6_k-expiq3_xxs-mix.gguf",
+   "bytes": 12224115776,
+   "sha256": "b854ce1bce571106f9b1423c8556b30f4e6225e35228c7266958d058ac8100a5",
+   "pass": {
+    "cpu": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
+    },
+    "cuda": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
+    }
+   }
+  },
+  {
+   "id": "olmo-2-0425-1b-instruct-f16",
+   "model": "OLMo 2 0425 1B Instruct",
+   "tier": "tier2",
+   "quantization": "F16",
+   "features": [
+    "text",
+    "adapters"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+   "file": "OLMo-2-0425-1B-Instruct-F16.gguf",
+   "bytes": 2973652128,
+   "sha256": "376249dff02917a8cf5ea413d2bfdf2802f10f7d92973d95a6f28b2204ac4eab",
+   "pass": {
+    "cpu": {
+     "date": "2026-11-25",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.21.0"
+    },
+    "cuda": {
+     "date": "2026-11-25",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.21.0"
+    },
+    "metal": {
+     "date": "2026-11-26",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.22.0"
+    }
+   }
+  },
+  {
+   "id": "olmo-3-7b-think-q8_0",
+   "model": "OLMo 3 7B Think",
+   "tier": "tier1",
+   "quantization": "Q8_0",
+   "features": [
+    "text",
+    "adapters",
+    "reasoning"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "unsloth/Olmo-3-7B-Think-GGUF",
+   "file": "Olmo-3-7B-Think-Q8_0.gguf",
+   "bytes": 7759251584,
+   "sha256": "3a4d7dda5778c299fe30bac76f5300beb283b48c6cc12b01c36c71310cefcf08",
+   "pass": {
+    "cpu": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
+    },
+    "cuda": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.24.0"
     }
    }
   }
