@@ -16,7 +16,8 @@ func TestAssess(t *testing.T) {
 		{"Torbjörn: Ryzen laptop, Windows, no usable GPU (validated on CPU, calls tools)", Machine{GOOS: "windows", GOARCH: "amd64", MemoryGB: 16}, CPUOnly, "CPU", "ibm-granite/granite-4.2-8b-GGUF:granite-4.2-8b-Q4_K_M"},
 		{"w11: 4 GB VM", Machine{GOOS: "windows", GOARCH: "amd64", MemoryGB: 4}, CPUOnly, "CPU", gemmaSmoke.HF},
 		{"RTX 3070 8 GB, new driver", Machine{GOOS: "windows", GOARCH: "amd64", MemoryGB: 32, GPUs: []GPU{{Vendor: "nvidia", Name: "RTX 3070", MemoryMB: 8192, Driver: "581.15"}}}, Fit, "CUDA", "ibm-granite/granite-4.2-8b-GGUF:granite-4.2-8b-Q4_K_M"}, // validated on CUDA, calls tools
-		{"RTX 4090 24 GB", Machine{GOOS: "linux", GOARCH: "amd64", MemoryGB: 64, GPUs: []GPU{{Vendor: "nvidia", Name: "RTX 4090", MemoryMB: 24564, Driver: "580.65"}}}, Fit, "CUDA", qwen30.HF},
+		// Runner 1.25.0: Inkling 2 Mini (selective NVFP4 mix, 14.3 GB, calls tools) replaces Qwen3 30B-A3B on a 24 GB card.
+		{"RTX 4090 24 GB", Machine{GOOS: "linux", GOARCH: "amd64", MemoryGB: 64, GPUs: []GPU{{Vendor: "nvidia", Name: "RTX 4090", MemoryMB: 24564, Driver: "580.65"}}}, Fit, "CUDA", "Joakimpalm-Zen/Inkling-2-Mini-selective-Q6_K-expNVFP4-mix-GGUF:Inkling-2-Mini-selective-q6_k-expnvfp4-mix"},
 		{"old NVIDIA driver falls back to CPU", Machine{GOOS: "linux", GOARCH: "amd64", MemoryGB: 16, GPUs: []GPU{{Vendor: "nvidia", Name: "GTX 1080", MemoryMB: 8192, Driver: "535.104"}}}, CPUOnly, "CPU", "ibm-granite/granite-4.2-8b-GGUF:granite-4.2-8b-Q4_K_M"},
 		{"M1 8 GB", Machine{GOOS: "darwin", GOARCH: "arm64", MemoryGB: 8, GPUs: []GPU{{Vendor: "apple", Name: "Apple M1", UnifiedMemory: true}}}, Fit, "Metal", granite.HF},
 		// Nemotron Bolt E4B is validated on Metal and larger, but cannot call tools: Granite 4.1 3B stays.
@@ -114,8 +115,39 @@ func TestNotSellableRows(t *testing.T) {
 	if seen != len(want) {
 		t.Errorf("found %d of %d rows in tiers.json", seen, len(want))
 	}
-	// The 16 GB card that got the 8x-the-bar Qwen3.8-27B at 1.10.0 now gets Gemma 4 12B.
-	if m, _ := validatedModel("CUDA", 16); m.HF != "google/gemma-4-12B-it-qat-q4_0-gguf:gemma-4-12b-it-qat-q4_0" {
+	// The 16 GB card that got the 8x-the-bar Qwen3.8-27B at 1.10.0, then Gemma 4 12B, gets Inkling 2 Mini at 1.25.0.
+	if m, _ := validatedModel("CUDA", 16); m.HF != "Joakimpalm-Zen/Inkling-2-Mini-selective-Q6_K-expIQ3_XXS-mix-GGUF:Inkling-2-Mini-selective-q6_k-expiq3_xxs-mix" {
 		t.Errorf("CUDA 16 GB: %s", m.HF)
+	}
+}
+
+// A file -hf cannot name (a subdirectory, a .gguf_file ending), a toy-sized model, and a page-long
+// quantization text: Runner 1.22.0-1.25.0 admit all three; Door skips the first two and shortens the third.
+func TestFetchableSizedNamed(t *testing.T) {
+	var subdir, tiny int
+	for _, r := range tierRows {
+		if !r.fetchable() {
+			subdir++
+		}
+		if float64(r.Bytes)/1e9 < minGB && r.chatModel() {
+			tiny++
+		}
+	}
+	if subdir == 0 || tiny == 0 {
+		t.Fatalf("snapshot should hold both kinds to test against (unfetchable %d, tiny %d)", subdir, tiny)
+	}
+	for _, backend := range []string{"CPU", "CUDA", "Metal"} {
+		for budget := 1.0; budget <= 128; budget += 0.5 {
+			m, ok := validatedModel(backend, budget)
+			if !ok {
+				continue
+			}
+			if strings.Contains(m.HF[strings.Index(m.HF, ":")+1:], "/") || m.SizeGB < minGB {
+				t.Fatalf("%s %.1f GB recommends %s (%.1f GB)", backend, budget, m.HF, m.SizeGB)
+			}
+			if len(m.Name) > 120 {
+				t.Fatalf("%s %.1f GB: name too long: %q", backend, budget, m.Name)
+			}
+		}
 	}
 }
