@@ -18,10 +18,19 @@
 # Options after `connect` go to it, so one line also picks the runtime:
 #
 #   curl -fsSL https://raw.githubusercontent.com/magnusfroste/garageai/main/cli/install.sh | sh -s -- connect --runtime vllm --port 8000
+#
+# With `sh -s -- runtime install` it goes on to install a runtime (Xyntetik Runner, when it fits this
+# machine), so a machine with nothing on it can install, get a runtime and connect in one line. The
+# portal's Connect page gives exactly this line:
+#
+#   curl -fsSL https://raw.githubusercontent.com/magnusfroste/garageai/main/cli/install.sh | sh -s -- runtime install && garageai connect
 set -eu
 
 then=""
-if [ "${1:-}" = "connect" ]; then then=connect; shift; fi   # the rest are connect's options (e.g. --runtime vllm)
+case "${1:-}" in
+  connect) then=connect; shift ;;   # the rest are connect's options (e.g. --runtime vllm)
+  runtime) then=runtime; shift ;;   # the rest are runtime's arguments (install, --force, ...)
+esac
 
 REPO="${GARAGEAI_BRIDGE_REPO:-magnusfroste/garageai}"
 VERSION="${GARAGEAI_BRIDGE_VERSION:-latest}"
@@ -118,6 +127,14 @@ if [ "$then" = connect ]; then
   fi
   echo "No terminal to ask questions in: run  garageai connect" >&2
   exit 1
+fi
+if [ "$then" = runtime ]; then
+  # Until 2026-12-20 the script ignored these arguments, so the portal's one-liner installed Door
+  # without a runtime and `garageai connect` then stopped with "No inference runtime".
+  if (: </dev/tty) 2>/dev/null; then
+    exec "$dest" runtime "$@" </dev/tty
+  fi
+  exec "$dest" runtime "$@"
 fi
 echo "Next:"
 echo "  garageai connect    connect this machine to GarageAI (you approve it in the browser)"
