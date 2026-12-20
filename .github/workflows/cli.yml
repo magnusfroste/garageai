@@ -77,6 +77,10 @@ jobs:
           GARAGEAI_BRIDGE_DOWNLOAD_BASE=http://127.0.0.1:8765 sh install.sh < /dev/null
           env -i PATH=/usr/local/bin:/usr/bin:/bin garageai version
           ! test -e ~/.local/bin/garageai   # the old copy must be gone, or it shadows the new one
+          # The portal's one-liner is `sh -s -- runtime install && garageai connect`: the script must hand
+          # `runtime ...` to Door. Until 2026-12-20 it ignored it, so new Macs got Door but no runtime.
+          GARAGEAI_BRIDGE_DOWNLOAD_BASE=http://127.0.0.1:8765 sh install.sh runtime < /dev/null | tee "$RUNNER_TEMP/runtime.txt"
+          grep -q 'a runtime for this machine' "$RUNNER_TEMP/runtime.txt"
 
   tray:
     # The GarageAI icon on a real desktop (docs/bridge-menubar.md): built without cgo, started with
