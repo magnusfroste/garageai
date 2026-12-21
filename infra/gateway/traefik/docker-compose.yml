@@ -9,7 +9,7 @@ name: garageai-traefik
 
 services:
   traefik:
-    image: traefik:v3.7.16
+    image: traefik:v3.7.23
     container_name: garageai-traefik
     restart: unless-stopped
     networks: [proxy]
