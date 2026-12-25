@@ -206,6 +206,7 @@ func Remove() {
 		windowsRemoveHeartbeat()
 	}
 	RemoveTunnel()
+	_ = RemoveAccount(TunnelAccount()) // Runner's stays, as Runner and its models do
 	os.Remove(ConfigPath())
 	os.Remove(PublicPath())
 	os.Remove(StatusPath())

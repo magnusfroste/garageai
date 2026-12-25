@@ -186,6 +186,12 @@ func TestE2ETunnelNetworkHalf(t *testing.T) {
 	case <-time.After(10 * time.Second):
 		t.Error("the network half does not stop")
 	}
+	if err := service.RemoveAccount(service.TunnelAccount()); err != nil {
+		t.Error("remove the account:", err)
+	}
+	if out, err := exec.Command("id", service.TunnelAccount()).CombinedOutput(); err == nil {
+		t.Errorf("the account is still there: %s", out)
+	}
 }
 
 func hubDevice(t *testing.T, privHex, garageHex string) (*device.Device, *netstack.Net, int) {

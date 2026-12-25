@@ -95,6 +95,20 @@ func createDarwinAccount(name string) error {
 	return nil
 }
 
+// RemoveAccount deletes an account EnsureAccount made. Nothing may run as it any more.
+func RemoveAccount(name string) error {
+	if _, _, err := lookupAccount(name); err != nil {
+		return err
+	}
+	if runtime.GOOS == "darwin" {
+		if err := run("dscl", ".", "-delete", "/Users/"+name); err != nil {
+			return err
+		}
+		return run("dscl", ".", "-delete", "/Groups/"+name)
+	}
+	return run("userdel", name) // and its group, which has no one else
+}
+
 // RunAs makes cmd run as the account, with no other groups.
 func RunAs(cmd *exec.Cmd, uid, gid int) {
 	cmd.SysProcAttr = &syscall.SysProcAttr{Credential: &syscall.Credential{Uid: uint32(uid), Gid: uint32(gid)}}

@@ -150,6 +150,12 @@ both and the reason). Nothing is lost; the garage keeps serving. Look at Runner'
 (`/var/log/garageai-runner.log` on Linux and macOS, `runner.log` next to Door on Windows) and
 try by hand with `garageai runtime install --force`; tell us what the log says.
 
+### `runner_runs_as_root` (info)
+Runner should run as an account of its own without rights (docs/garage-security.md). Door tried to
+move it there and went back, because Runner did not start or was clearly slower that way, which means
+it did not reach the GPU (the message says which). The garage serves as before. Door tries again
+with its next version. Tell us what the message and `/var/log/garageai-runner.log` say.
+
 ### `no_cached_token_report` (info, vLLM)
 vLLM does not report cached prompt tokens, so buyers pay full price for prefix-cache hits. Add
 `--enable-prompt-tokens-details` to the vLLM command.

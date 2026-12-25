@@ -248,8 +248,9 @@ at start: the feature request to Joakim), a Runner version bump through Door's o
   public key in Door, verify before writing the new binary. Until then a GitHub account or a
   compromised Actions workflow can ship a release that the portal's `bridge_stable` then rolls
   out. Two-person rule for releases.
-- **Tunnel as its own user:** `garageai` system user, `User=`/`UserName`, `NoNewPrivileges`,
-  `ProtectSystem=strict`, `ProtectHome`, no capabilities. Nothing in the tunnel needs root.
+- ~~Tunnel as its own user~~ done in v1.9.0 on macOS and Linux, together with Runner. The tunnel
+  service does need root (powermetrics, and the heartbeat on a pause), so it is split: the network
+  half runs as `garageai-tunnel` (`cli/tunnel_split_unix.go`). Windows is left (both run as SYSTEM).
 - ~~Inference-only forward~~ done in v0.6.2 (`cli/internal/tunnel/forward.go`): an HTTP reverse
   proxy with a path allowlist and the Host rewritten to the runtime's own address.
 - **Windows:** `bridge.json` and `tunnel.key` need an explicit DACL (Administrators + SYSTEM);

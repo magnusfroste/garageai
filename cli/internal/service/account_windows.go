@@ -10,3 +10,7 @@ func prepareRunnerAccount() error {
 }
 
 func releaseRunnerHome() {}
+
+func TunnelAccount() string { return "" }
+
+func RemoveAccount(string) error { return nil }
