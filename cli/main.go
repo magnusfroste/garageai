@@ -61,6 +61,9 @@ func main() {
 	case "mcp":
 		os.Exit(mcpServe(os.Stdin, os.Stdout))
 	case "tunnel":
+		if len(os.Args) > 2 && os.Args[2] == networkArg {
+			os.Exit(networkCmd())
+		}
 		os.Exit(tunnelCmd())
 	case "models":
 		os.Exit(modelsCmd())

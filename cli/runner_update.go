@@ -21,7 +21,7 @@ import (
 //
 //   - only Runner installed by Door, only to a newer release, not with auto-update off;
 //   - only when it is quiet: Runner reports no active request, and none came in the last minute;
-//   - same model, port and context window as before;
+//   - same model, port, context window and account as before;
 //   - the previous binary is kept, and restored when the new one does not answer within 3 minutes;
 //     a failure is reported through doctor (runner_update_failed), which pages Ops.
 
@@ -81,15 +81,15 @@ func upgradeRunner(s service.RunnerSettings, have string) error {
 	os.Remove(old)
 	if err := os.Rename(bin, old); err != nil {
 		os.Remove(tmp)
-		_ = service.InstallRunner(bin, s.Model, s.Port, s.Context)
+		_ = service.InstallRunner(bin, s)
 		return fmt.Errorf("keep the old binary: %w", err)
 	}
 	if err := os.Rename(tmp, bin); err != nil {
 		_ = os.Rename(old, bin)
-		_ = service.InstallRunner(bin, s.Model, s.Port, s.Context)
+		_ = service.InstallRunner(bin, s)
 		return fmt.Errorf("install: %w", err)
 	}
-	if err := service.InstallRunner(bin, s.Model, s.Port, s.Context); err == nil && waitRunner(s.Port, runnerStartLimit) {
+	if err := service.InstallRunner(bin, s); err == nil && waitRunner(s.Port, runnerStartLimit) {
 		service.RecordRunnerVersion(runnerfit.Version)
 		os.Remove(old)
 		return nil
@@ -97,7 +97,7 @@ func upgradeRunner(s service.RunnerSettings, have string) error {
 	// The new release does not serve: back to the old one, as it was.
 	service.RemoveRunner()
 	_ = os.Rename(old, bin)
-	_ = service.InstallRunner(bin, s.Model, s.Port, s.Context)
+	_ = service.InstallRunner(bin, s)
 	service.RecordRunnerVersion(have)
 	return fmt.Errorf("it did not answer on 127.0.0.1:%d within %s", s.Port, runnerStartLimit)
 }

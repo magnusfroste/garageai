@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"os/user"
 	"path/filepath"
 	"runtime"
 	"strconv"
@@ -16,6 +17,11 @@ import (
 // unit, a launchd daemon, and on Windows a scheduled task at startup (Runner is not a Windows
 // service program, so the service control manager cannot run it). Runner binds loopback only;
 // the GarageAI tunnel reaches it there. Its model cache lives under a home of its own.
+//
+// Runner reads what strangers write (buyers' prompts), and its own SECURITY.md does not claim to be
+// safe against that. So on macOS and Linux it runs as an account of its own with no rights: a hole
+// in it must not be a hole into the machine. Root is the fallback, only where the account cannot be
+// made or Runner gets slower with it (runner_confine.go).
 const (
 	runnerUnitPath  = "/etc/systemd/system/garageai-runner.service"
 	runnerPlistPath = "/Library/LaunchDaemons/eu.garageai.runner.plist"
@@ -55,18 +61,27 @@ func RunnerArgs(model string, port, context int) []string {
 	return args
 }
 
-// InstallRunner registers and starts Runner serving model on port. Must run as root/Administrator.
-func InstallRunner(bin, model string, port, context int) error {
+// CanConfine: this OS has an account for Runner to run as.
+func CanConfine() bool { return RunnerAccount() != "" }
+
+// InstallRunner registers and starts Runner as s says. Must run as root/Administrator, with no
+// Runner service running (RemoveRunner).
+func InstallRunner(bin string, s RunnerSettings) error {
 	home := RunnerHome()
 	if err := os.MkdirAll(home, 0o755); err != nil {
 		return err
 	}
-	args := RunnerArgs(model, port, context)
+	if s.Confined {
+		if err := prepareRunnerAccount(); err != nil {
+			return err
+		}
+	} else {
+		releaseRunnerHome()
+	}
+	args := RunnerArgs(s.Model, s.Port, s.Context)
 	switch runtime.GOOS {
 	case "linux":
-		unit := fmt.Sprintf("[Unit]\nDescription=Xyntetik Runner for GarageAI (installed by garageai runtime install)\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nEnvironment=HOME=%s\nExecStart=%s %s\nRestart=always\nRestartSec=10\n\n[Install]\nWantedBy=multi-user.target\n",
-			home, bin, strings.Join(args, " "))
-		if err := os.WriteFile(runnerUnitPath, []byte(unit), 0o644); err != nil {
+		if err := os.WriteFile(runnerUnitPath, []byte(runnerUnit(home, bin, args, s.Confined, groupExists)), 0o644); err != nil {
 			return err
 		}
 		for _, a := range [][]string{{"daemon-reload"}, {"enable", "garageai-runner.service"}, {"restart", "garageai-runner.service"}} {
@@ -76,25 +91,7 @@ func InstallRunner(bin, model string, port, context int) error {
 		}
 		return nil
 	case "darwin":
-		var b strings.Builder
-		for _, a := range append([]string{bin}, args...) {
-			b.WriteString("<string>" + xmlEscape(a) + "</string>")
-		}
-		plist := fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key><string>eu.garageai.runner</string>
-  <key>ProgramArguments</key><array>%s</array>
-  <key>EnvironmentVariables</key><dict><key>HOME</key><string>%s</string></dict>
-  <key>RunAtLoad</key><true/>
-  <key>KeepAlive</key><true/>
-  <key>StandardOutPath</key><string>%s</string>
-  <key>StandardErrorPath</key><string>%s</string>
-</dict>
-</plist>
-`, b.String(), xmlEscape(home), runnerLogPath, runnerLogPath)
-		if err := os.WriteFile(runnerPlistPath, []byte(plist), 0o644); err != nil {
+		if err := os.WriteFile(runnerPlistPath, []byte(runnerPlist(home, bin, args, s.Confined)), 0o644); err != nil {
 			return err
 		}
 		return launchdReplace("eu.garageai.runner", runnerPlistPath)
@@ -120,11 +117,69 @@ func InstallRunner(bin, model string, port, context int) error {
 	return fmt.Errorf("Runner as a service is not implemented on %s", runtime.GOOS)
 }
 
+func runnerPlist(home, bin string, args []string, confined bool) string {
+	var b strings.Builder
+	for _, a := range append([]string{bin}, args...) {
+		b.WriteString("<string>" + xmlEscape(a) + "</string>")
+	}
+	account := ""
+	if confined {
+		account = fmt.Sprintf("  <key>UserName</key><string>%s</string>\n  <key>GroupName</key><string>%s</string>\n", RunnerAccount(), RunnerAccount())
+	}
+	return fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>eu.garageai.runner</string>
+%s  <key>ProgramArguments</key><array>%s</array>
+  <key>EnvironmentVariables</key><dict><key>HOME</key><string>%s</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>%s</string>
+  <key>StandardErrorPath</key><string>%s</string>
+</dict>
+</plist>
+`, account, b.String(), xmlEscape(home), runnerLogPath, runnerLogPath)
+}
+
+// runnerUnit is the systemd service. Confined, it also gets systemd's own fences: it can write its
+// home and nothing else, sees no home directories, and cannot gain rights. The GPU's device files
+// stay visible, with the groups that own them where the distribution has them, and nvidia-modprobe
+// runs first as root ("+", failure ignored): it creates /dev/nvidia-uvm after a boot, which CUDA
+// otherwise does itself through a setuid helper that NoNewPrivileges stops.
+func runnerUnit(home, bin string, args []string, confined bool, hasGroup func(string) bool) string {
+	fence := ""
+	if confined {
+		fence = fmt.Sprintf("User=%s\nGroup=%s\n", RunnerAccount(), RunnerAccount())
+		var gpu []string
+		for _, g := range []string{"video", "render"} {
+			if hasGroup(g) {
+				gpu = append(gpu, g)
+			}
+		}
+		if len(gpu) > 0 {
+			fence += "SupplementaryGroups=" + strings.Join(gpu, " ") + "\n"
+		}
+		fence += "ExecStartPre=+-/usr/bin/nvidia-modprobe -c 0 -u\n" +
+			"NoNewPrivileges=yes\nCapabilityBoundingSet=\nProtectSystem=strict\nReadWritePaths=" + home + "\nProtectHome=yes\nPrivateTmp=yes\n" +
+			"ProtectControlGroups=yes\nProtectKernelModules=yes\nProtectKernelTunables=yes\nRestrictSUIDSGID=yes\n" +
+			"RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK\n"
+	}
+	return fmt.Sprintf("[Unit]\nDescription=Xyntetik Runner for GarageAI (installed by garageai runtime install)\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\n%sEnvironment=HOME=%s\nExecStart=%s %s\nRestart=always\nRestartSec=10\n\n[Install]\nWantedBy=multi-user.target\n",
+		fence, home, bin, strings.Join(args, " "))
+}
+
+func groupExists(name string) bool {
+	_, err := user.LookupGroup(name)
+	return err == nil
+}
+
 // RunnerSettings is how Door's Runner service runs: what an upgrade must keep.
 type RunnerSettings struct {
-	Model   string
-	Port    int
-	Context int
+	Model    string
+	Port     int
+	Context  int
+	Confined bool // runs as RunnerAccount, not as root
 }
 
 // RunnerConfig reads the model, port and context window from the installed service's command line.
@@ -133,7 +188,14 @@ func RunnerConfig() (RunnerSettings, bool) {
 	if !ok {
 		return RunnerSettings{}, false
 	}
-	return ParseRunnerCmdline(cmdline)
+	s, ok := ParseRunnerCmdline(cmdline)
+	s.Confined = definitionConfined(cmdline)
+	return s, ok
+}
+
+// definitionConfined reads from a service definition whether Runner has an account of its own.
+func definitionConfined(def string) bool {
+	return strings.Contains(def, "<key>UserName</key>") || strings.Contains(def, "\nUser=")
 }
 
 // ParseRunnerCmdline reads -hf, --port and -c from a service definition (systemd unit, launchd

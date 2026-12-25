@@ -48,7 +48,10 @@ type Summary struct {
 	Inference  int `json:"inference"` // chat + completions + embeddings (the rest are probes)
 }
 
-const keepSamples = time.Hour
+const (
+	keepSamples = time.Hour
+	maxSamples  = 20000
+)
 
 // StatsPath is where the tunnel process leaves its samples for the heartbeat.
 func StatsPath() string {
@@ -95,6 +98,9 @@ func (s *stats) record(sm Sample) {
 	i := 0
 	for i < len(s.samples) && s.samples[i].At.Before(cut) {
 		i++
+	}
+	if n := len(s.samples) - i; n > maxSamples {
+		i += n - maxSamples
 	}
 	s.samples = s.samples[i:]
 	s.dirty = true
@@ -274,13 +280,13 @@ func recordRequests(next http.Handler) http.Handler {
 			reqHead = &headCapture{r: r.Body}
 			r.Body = reqHead
 		}
-		inFlight.Add(1)
+		countInFlight(1)
 		// Deferred: when a buyer drops a streamed answer, the reverse proxy aborts the handler with a
 		// panic (http.ErrAbortHandler). The count must still go down and the request still be
 		// recorded, or the energy meter counts the GPU as serving forever (garage-m1, 2026-10-24:
 		// busy Wh equal to all Wh) and the aborted request is missing from the timings.
 		defer func() {
-			inFlight.Add(-1)
+			countInFlight(-1)
 			end := time.Now()
 			if rec.firstAt.IsZero() {
 				rec.firstAt = end
@@ -291,7 +297,7 @@ func recordRequests(next http.Handler) http.Handler {
 				sm.Model = requestModel(reqHead.buf)
 			}
 			sm.InTokens, sm.OutTokens = usageTokens(rec.head, rec.tail)
-			global.record(sm)
+			keepSample(sm)
 		}()
 		next.ServeHTTP(rec, r)
 	})

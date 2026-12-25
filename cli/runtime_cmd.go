@@ -200,7 +200,15 @@ func runtimeInstall(args []string) int {
 	}
 	service.RecordRunnerVersion(runnerfit.Version)
 	fmt.Println("  ✓ Runner installed:", bin)
-	if err := service.InstallRunner(bin, model, port, context); err != nil {
+	settings := service.RunnerSettings{Model: model, Port: port, Context: context, Confined: service.CanConfine()}
+	err := service.InstallRunner(bin, settings)
+	if err != nil && settings.Confined {
+		fmt.Printf("  · Could not run Runner as %s (%v): it runs as root instead.\n", service.RunnerAccount(), err)
+		settings.Confined = false
+		service.RemoveRunner()
+		err = service.InstallRunner(bin, settings)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "  ✗ Could not start Runner as a service:", err)
 		return 1
 	}

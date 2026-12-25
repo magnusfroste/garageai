@@ -49,29 +49,47 @@ func tunnelCmd() int {
 	return loop(ctx)
 }
 
-// tunnelLoop keeps the tunnel up until ctx ends: starts it, watches the network, reconnects, and
-// restarts it when the hub has been silent too long.
+// tunnelLoop is the tunnel service until ctx ends. On macOS and Linux this process, which is root for
+// the power meter and the heartbeat, leaves everything that touches the network to a process without
+// rights (runConfined).
 func tunnelLoop(ctx context.Context, cfg *service.Config, key string, addr netip.Addr) int {
-	logf := func(format string, args ...any) {
-		fmt.Printf("%s %s\n", time.Now().UTC().Format(time.RFC3339), fmt.Sprintf(format, args...))
-	}
+	logf := tunnelLog
 	tunnel.MakeReadable = service.MakeUserReadable
+	net := network{Key: key, HubPublicKey: cfg.HubPublicKey, HubEndpoint: cfg.HubEndpoint, Address: addr, Port: cfg.Port}
 	go energy.Run(energy.Path(), 5*time.Second, func() bool { return tunnel.InFlight() > 0 }, ctx.Done()) // tokens per kWh
 	go tunnel.FlushStatsEvery(30*time.Second, ctx.Done())                                                 // the garage's own request timings, for the heartbeat
 	go watchState(ctx, logf)                                                                              // a pause or a manager's state change: heartbeat at once
+	if !runConfined(ctx, net, logf) {
+		net.run(ctx, logf)
+	}
+	logf("tunnel stopped")
+	return 0
+}
+
+// network is all the network half of the tunnel needs to know: no register token, no runtime key.
+type network struct {
+	Key          string     `json:"key"`
+	HubPublicKey string     `json:"hub_public_key"`
+	HubEndpoint  string     `json:"hub_endpoint"`
+	Address      netip.Addr `json:"address"`
+	Port         int        `json:"port"`
+}
+
+// run keeps the tunnel up until ctx ends.
+func (n network) run(ctx context.Context, logf func(string, ...any)) {
 	for ctx.Err() == nil {
-		t, err := tunnel.Start(tunnel.Config{PrivateKey: key, HubPublicKey: cfg.HubPublicKey, HubEndpoint: cfg.HubEndpoint,
-			Address: addr, Forwards: map[uint16]string{uint16(cfg.Port): fmt.Sprintf("127.0.0.1:%d", cfg.Port)}, Logf: logf})
+		t, err := tunnel.Start(tunnel.Config{PrivateKey: n.Key, HubPublicKey: n.HubPublicKey, HubEndpoint: n.HubEndpoint,
+			Address: n.Address, Forwards: map[uint16]string{uint16(n.Port): fmt.Sprintf("127.0.0.1:%d", n.Port)}, Logf: logf})
 		if err != nil {
 			logf("could not start the tunnel: %v; retrying in 10 s", err)
 			select {
 			case <-ctx.Done():
-				return 0
+				return
 			case <-time.After(10 * time.Second):
 			}
 			continue
 		}
-		logf("tunnel up: %s via %s, Door %s", addr, cfg.HubEndpoint, version)
+		logf("tunnel up: %s via %s, Door %s", n.Address, n.HubEndpoint, version)
 		go t.Watch(ctx)
 		// Report the state now and then, and restart the tunnel if the hub has been silent too long
 		// (the hub's key or endpoint changed, or something is wedged that a rebind did not fix).
@@ -103,8 +121,10 @@ func tunnelLoop(ctx context.Context, cfg *service.Config, key string, addr netip
 		tick.Stop()
 		t.Close()
 	}
-	logf("tunnel stopped")
-	return 0
+}
+
+func tunnelLog(format string, args ...any) {
+	fmt.Printf("%s %s\n", time.Now().UTC().Format(time.RFC3339), fmt.Sprintf(format, args...))
 }
 
 // watchState polls the lifecycle state every 10 s and runs one heartbeat when it changes, so the
