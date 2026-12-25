@@ -263,6 +263,10 @@ check("usage: hidden reasoning is taken off the reported count", uc(500, 1000, 6
 check("usage: shown reasoning is counted with the answer", uc(500, 1000, 480, 950, reasoning_tokens=440, reasoning_shown=True), None)
 check("usage: a padded prompt count is caught", "prompt" in (uc(10, 50000, 10, 1000) or ""), True)
 check("usage: images and tools make the prompt looser", uc(10, 2400, 10, 1000), None)
+check("usage: a template's tool instructions fit (measured: 657 reported for 23 counted)", uc(78, 657, 40, 23, tool_call=True, tools=True), None)
+check("usage: the same prompt count without tools is caught", "prompt" in (uc(78, 657, 70, 23) or ""), True)
+check("usage: a padded prompt with tools is still caught", "prompt" in (uc(10, 5000, 10, 23, tools=True) or ""), True)
+check("usage: tools do not loosen the answer count", uc(108, 400, 8, 390, tools=True) is not None, True)
 check("usage: prompt not counted -> not checked", uc(10, 50000, 10, 0), None)
 check("usage: a tool call gets the wider margin (measured: 108 reported for 8 counted)", uc(108, 400, 8, 390, tool_call=True), None)
 check("usage: tool call, 439 reported for 253 counted, adds up", uc(439, 18752, 253, 18000, tool_call=True), None)
@@ -297,13 +301,17 @@ async def _run_check():
     why = await cb.check_usage(kw, ans)
     kw["standard_logging_object"]["completion_tokens"] = 12
     ok = await cb.check_usage(kw, ans)
+    kw["standard_logging_object"]["prompt_tokens"] = 657
+    bare = await cb.check_usage(kw, ans)
+    kw["tools"] = [{"type": "function", "function": {"name": "f", "parameters": {"type": "object", "properties": {}}}}]
+    tools = await cb.check_usage(kw, ans)
     kw["standard_logging_object"]["model_group"] = "mine/home-5090/qwen/qwen3.8-27b"
     kw["standard_logging_object"]["completion_tokens"] = 50000
     mine = await cb.check_usage(kw, ans)
-    return why is not None, ok, mine
+    return why is not None, ok, bare is not None, tools, mine
 
 import asyncio as _aio
-check("usage: the success hook flags a padded count, passes an honest one, ignores mine/", _aio.run(_run_check()), (True, None, None))
+check("usage: the success hook flags a padded count, passes an honest one, allows for tools, ignores mine/", _aio.run(_run_check()), (True, None, True, None, None))
 
 # Rule 13 (2026-11-07): thinking off unless asked for.
 def _dk(runtime, group="garageai/auto", **extra):

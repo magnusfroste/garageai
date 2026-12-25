@@ -86,7 +86,8 @@
     is not in the answer) may exceed our count of the answer by USAGE_RATIO plus USAGE_SLACK (a tool
     call by TOOL_RATIO plus TOOL_SLACK: measured 2026-11-06, a provider reported 108 tokens for a call
     whose arguments it then dropped, and 439 for one that counted 253), and the reported prompt tokens our count of the prompt by PROMPT_RATIO plus PROMPT_SLACK (images and
-    tool schemas count differently per runtime). Beyond that the request is logged with its call id
+    tool schemas count differently per runtime; a request with tools gets PROMPT_TOOL_SLACK, for the
+    instructions the model's template adds). Beyond that the request is logged with its call id
     as `garageai: usage:` (the spend row stands; an admin corrects it from the line), and a garage
     is routed around for SUSPECT_S; a provider is only logged, since it carries auto. Hidden
     reasoning cannot be counted: a runtime can still pad `reasoning_tokens`, which the line shows.
@@ -1049,6 +1050,8 @@ TOOL_RATIO = 2.0            # a tool call carries structure the answer does not 
 TOOL_SLACK = 200            # that drops a malformed call still reports its tokens (measured 2026-11-06)
 PROMPT_RATIO = 2.0          # the prompt is looser: images and tool schemas count differently per runtime
 PROMPT_SLACK = 500
+PROMPT_TOOL_SLACK = 1500    # with tools, a chat template adds its own instructions on how to call them, which
+                            # our count cannot see (Muse Glimmer 1.5, 2026-12-25: 657 reported, 23 counted)
 SUSPECT_S = 3600            # a garage whose count did not add up is routed around for this long
 ANSWER_SKIP_KEYS = SKIP_KEYS | {"object", "created", "finish_reason", "usage", "index", "logprobs",
                                 "system_fingerprint", "service_tier", "status", "stop_reason", "stop_sequence"}
@@ -1111,8 +1114,9 @@ def _has_key(node, keys):
 
 
 def usage_check(reported_completion, reported_prompt, counted_answer, counted_prompt, reasoning_tokens=0,
-                reasoning_shown=False, tool_call=False):
-    """None when the runtime's count adds up, else a short reason. counted_prompt 0 = not counted."""
+                reasoning_shown=False, tool_call=False, tools=False):
+    """None when the runtime's count adds up, else a short reason. counted_prompt 0 = not counted.
+    tool_call: the answer calls a tool; tools: the request offered some."""
     visible = reported_completion or 0
     if not reasoning_shown:
         visible -= reasoning_tokens or 0
@@ -1120,7 +1124,8 @@ def usage_check(reported_completion, reported_prompt, counted_answer, counted_pr
     if visible > counted_answer * ratio + slack:
         return (f"reported {reported_completion} completion tokens ({reasoning_tokens or 0} reasoning), "
                 f"the answer counts {counted_answer}")
-    if counted_prompt and reported_prompt and reported_prompt > counted_prompt * PROMPT_RATIO + PROMPT_SLACK:
+    prompt_slack = PROMPT_TOOL_SLACK if tools else PROMPT_SLACK
+    if counted_prompt and reported_prompt and reported_prompt > counted_prompt * PROMPT_RATIO + prompt_slack:
         return f"reported {reported_prompt} prompt tokens, the prompt counts {counted_prompt}"
     return None
 
@@ -1160,7 +1165,7 @@ async def check_usage(kwargs, response_obj):
               f"runtime={info.get('runtime')} model={group} id={slo.get('id')}: {empty} tool call(s) with empty "
               f"arguments, {slo.get('completion_tokens')} completion tokens reported", flush=True)
     why = usage_check(slo.get("completion_tokens"), slo.get("prompt_tokens"), counted_answer, counted_prompt,
-                      reasoning, shown, tool_call=has_tool_call(response_obj))
+                      reasoning, shown, tool_call=has_tool_call(response_obj), tools=bool(kwargs.get("tools")))
     if not why:
         return None
     if info.get("connection_type") == "endpoint":
