@@ -69,6 +69,23 @@ Door asks for your password once (`sudo`) because these things need administrato
 Door does not change your router, firewall, Docker or other software. `garageai uninstall`
 removes the services and Door's settings.
 
+### What runs as administrator, and what does not
+
+What meets the network or reads what strangers write runs **without rights on your machine**, on
+macOS and Linux (since Door v1.9.0). `ps -axo user,command | grep -i garageai` shows it:
+
+| Process | Runs as | Why |
+|---|---|---|
+| `runner` (when Door installed it) | its own account, `_garageairunner` (macOS) or `garageai-runner` (Linux) | It reads buyers' prompts. It can write its own model folder and nothing else of yours; on Linux, systemd also hides home directories from it. |
+| `garageai tunnel --network-half` | its own account, `_garageaitunnel` or `garageai-tunnel` | It holds the connection to the gateway and passes requests to the runtime. |
+| `garageai tunnel` | administrator | Reads the power meter, and sends a heartbeat when you pause. Takes nothing from the network: only timings from the network half. |
+| `garageai run` | administrator, for a moment every 5 minutes | The heartbeat, and updates of Door and Runner. |
+
+The accounts have no password, no shell and no home, and are not in your user's group. When Door
+moves an existing Runner off administrator rights it measures the speed before and after, and goes
+back if Runner does not start or is clearly slower (it could not reach the GPU); the garage's page
+then says so (`runner_runs_as_root`). On Windows, Runner and the tunnel still run as SYSTEM.
+
 ## What GarageAI can and cannot do on your machine
 
 **Can:**
@@ -123,9 +140,10 @@ own secrets). Fixed the same day (v0.6.1):
 - Model fetches are limited to Ollama's library and Hugging Face.
 
 Still open, in order: signing the release checksums with a key kept off GitHub (so a compromised
-GitHub account cannot ship a release); running the tunnel service as its own unprivileged user;
-Windows file permissions (Door's Windows service is not finished); an inference-only path
-filter in the tunnel. The findings and their status are tracked in docs/bridge.md.
+GitHub account cannot ship a release); running Runner and the tunnel without SYSTEM rights on
+Windows. Closed since: the inference-only path filter (v0.6.2; v1.9.0 also refuses paths with `..`),
+and Runner and the tunnel's network half without administrator rights on macOS and Linux (v1.9.0).
+The findings and their status are tracked in docs/bridge.md.
 
 ## Other people's prompts run on your machine
 

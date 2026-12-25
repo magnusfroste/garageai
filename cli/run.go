@@ -76,6 +76,7 @@ func heartbeat(cfg *service.Config, client *portal.Client) int {
 	fmt.Println(line)
 	maybeSelfUpdate(cfg, res)
 	maybeUpgradeRunner(cfg)
+	maybeConfineRunner()
 	// Managed models: fetch or remove what the portal wants. beat re-reads the inventory and
 	// re-sends the heartbeat: during a long pull so the garage does not look dead, and after a
 	// reconcile that changed anything so the portal sees the outcome and the new model together
@@ -169,6 +170,9 @@ func agent(cfg *service.Config) *portal.Agent {
 	}
 	if e := ust.RunnerError; e != "" {
 		a.Problems = append(a.Problems, portal.AgentProblem{Severity: "warning", Code: "runner_update_failed", Message: e})
+	}
+	if e := ust.ConfineError; e != "" {
+		a.Problems = append(a.Problems, portal.AgentProblem{Severity: "info", Code: "runner_runs_as_root", Message: "Runner runs as root: " + e})
 	}
 	for _, pr := range p.Problems {
 		// The heartbeat's own state is known where it arrives, and the log doctor reads it from is

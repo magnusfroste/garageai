@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
+	"path"
 	"strings"
 	"time"
 )
@@ -35,10 +36,15 @@ var allowedPrefixes = []string{
 	"/metrics", "/health", "/healthz", "/v1/health",
 }
 
-// Allowed reports whether a request path may pass through the tunnel to the runtime.
-func Allowed(path string) bool {
-	for _, p := range allowedPrefixes {
-		if path == p || strings.HasPrefix(path, p+"/") {
+// Allowed reports whether a request path may pass through the tunnel to the runtime. The path must
+// be in its plain form: /v1/models/../../unload starts with an allowed prefix and names something
+// else (2026-12-25; Runner answered 404, another runtime might not).
+func Allowed(p string) bool {
+	if path.Clean(p) != strings.TrimSuffix(p, "/") {
+		return false
+	}
+	for _, allowed := range allowedPrefixes {
+		if p == allowed || strings.HasPrefix(p, allowed+"/") {
 			return true
 		}
 	}

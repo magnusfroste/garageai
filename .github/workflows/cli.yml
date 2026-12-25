@@ -16,7 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # The Intel Mac too: Door is released for it, and Runner is not, so its tests skip there.
+        os: [ubuntu-latest, macos-latest, macos-15-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -37,6 +38,15 @@ jobs:
           cat profile.json
           python3 -c "import json; p=json.load(open('profile.json')); assert p['schema']==1 and isinstance(p['problems'], list) and p['machine']['os'], p"
           ./garageai doctor || true
+      - name: Runner and the tunnel run without root (real accounts, a real Runner service)
+        # The test binary is started as the tunnel's account, so it lies where any account can reach it.
+        if: runner.os != 'Windows'
+        run: |
+          sudo mkdir -p /usr/local/lib/garageai-e2e
+          go test -c -o door.test . && sudo install -m 755 door.test /usr/local/lib/garageai-e2e/door.test
+          sudo GARAGEAI_UNPRIVILEGED_TEST=1 /usr/local/lib/garageai-e2e/door.test -test.run 'TestE2E' -test.v -test.timeout 12m && exit 0
+          sudo tail -40 /var/log/garageai-runner.log || sudo journalctl -u garageai-runner -n 40 --no-pager
+          exit 1
       - name: Windows services round trip (schtasks, sc, icacls) with a built garageai.exe
         if: runner.os == 'Windows'
         shell: pwsh
@@ -71,7 +81,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dl" && cp garageai "$RUNNER_TEMP/dl/garageai-$(go env GOOS)-$(go env GOARCH)"
           (cd "$RUNNER_TEMP/dl" && shasum -a 256 garageai-* > SHA256SUMS)
           go run ./internal/testutil/fileserver "$RUNNER_TEMP/dl" 127.0.0.1:8765 &
-          sleep 1
+          # It compiles first, which took more than a second on a busy Mac (2026-12-25).
+          curl -s -o /dev/null --retry 60 --retry-delay 1 --retry-connrefused http://127.0.0.1:8765/SHA256SUMS
           sudo chown root /usr/local/bin && sudo chmod 755 /usr/local/bin && ! test -w /usr/local/bin
           mkdir -p ~/.local/bin && echo '#!/bin/sh' > ~/.local/bin/garageai && chmod +x ~/.local/bin/garageai   # an old copy, as on Macs updated before
           GARAGEAI_BRIDGE_DOWNLOAD_BASE=http://127.0.0.1:8765 sh install.sh < /dev/null

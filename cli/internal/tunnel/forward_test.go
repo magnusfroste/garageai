@@ -31,7 +31,8 @@ func TestForwardRewritesHostAndFiltersPaths(t *testing.T) {
 	if seenHost != local || seenPath != "/v1/models" {
 		t.Fatalf("runtime saw Host %q path %q, want %q /v1/models", seenHost, seenPath, local)
 	}
-	for _, path := range []string{"/api/pull", "/api/delete", "/api/create", "/unload", "/v1/runner/contexts", "/", "/v1/modelsx"} {
+	for _, path := range []string{"/api/pull", "/api/delete", "/api/create", "/unload", "/v1/runner/contexts", "/", "/v1/modelsx",
+		"/v1/models/../../unload", "/v1/models/%2e%2e/%2e%2e/unload", "/v1/models/..%2f..%2funload", "/v1/models/./x", "/v1//models", "/v1/models//x"} {
 		seenPath = ""
 		resp, err := http.Post(fw.URL+path, "application/json", strings.NewReader(`{"model":"x"}`))
 		if err != nil || resp.StatusCode != http.StatusForbidden {
@@ -41,7 +42,7 @@ func TestForwardRewritesHostAndFiltersPaths(t *testing.T) {
 			t.Fatalf("%s reached the runtime", path)
 		}
 	}
-	for _, path := range []string{"/v1/chat/completions", "/v1/messages", "/api/ps", "/metrics", "/v1/models/qwen3:4b"} {
+	for _, path := range []string{"/v1/chat/completions", "/v1/messages", "/api/ps", "/metrics", "/v1/models/qwen3:4b", "/v1/models/", "/v1/models/a..b"} {
 		if !Allowed(path) {
 			t.Errorf("%s should be allowed", path)
 		}

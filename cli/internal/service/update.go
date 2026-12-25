@@ -18,6 +18,10 @@ type UpdateState struct {
 	// Door's Runner follows Door (runner_update.go): the last upgrade and why one failed.
 	RunnerUpdate string `json:"runner_update,omitempty"`
 	RunnerError  string `json:"runner_error,omitempty"`
+	// Runner's move from root to an account of its own (runner_confine.go): the Door version that
+	// tried last, and why it went back to root.
+	ConfineTried string `json:"confine_tried,omitempty"`
+	ConfineError string `json:"confine_error,omitempty"`
 }
 
 func UpdateStatePath() string {
