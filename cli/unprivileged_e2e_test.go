@@ -77,6 +77,9 @@ func cannotRead(t *testing.T, account, path string) {
 
 func TestE2ERunnerLeavesRoot(t *testing.T) {
 	e2e(t)
+	if runnerfit.Asset(runtime.GOOS, runtime.GOARCH) == "" {
+		t.Skip("no Runner build for this machine")
+	}
 	bin := service.RunnerPath()
 	if err := os.MkdirAll(filepath.Dir(bin), 0o755); err != nil {
 		t.Fatal(err)
@@ -149,6 +152,13 @@ func TestE2ETunnelNetworkHalf(t *testing.T) {
 	done := make(chan bool)
 	n := network{Key: garagePriv, HubPublicKey: hubPub, HubEndpoint: "127.0.0.1:" + strconv.Itoa(hubPort), Address: netip.MustParseAddr("10.66.0.2"), Port: port}
 	go func() { done <- runConfined(ctx, n, t.Logf) }()
+
+	secret := "/etc/garageai-e2e-tunnel-secret"
+	if err := os.WriteFile(secret, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	defer os.Remove(secret)
+	cannotRead(t, service.TunnelAccount(), secret)
 
 	client := &http.Client{Transport: &http.Transport{DialContext: tnet.DialContext, DisableKeepAlives: true}, Timeout: time.Second}
 	answers := func() bool {
