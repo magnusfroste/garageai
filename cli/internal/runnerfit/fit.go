@@ -1,7 +1,7 @@
 // Package runnerfit decides whether Xyntetik Runner is a good runtime for this machine, and with
 // which model. It is a pure function of what doctor already knows (OS, architecture, GPUs, memory,
 // runtimes that answer), so the recommendation is testable and the same in doctor, connect and
-// `garageai runtime`. Facts about Runner come from its README and MANUAL (v1.25.0, 2026-12-12), and its validated
+// `garageai runtime`. Facts about Runner come from its README and MANUAL (v1.27.0, 2026-12-21), and its validated
 // models from its docs/model-tiers.json at that release (tiers.go):
 // release binaries for linux/amd64, darwin/arm64 and windows/amd64; NVIDIA through CUDA with a
 // driver from the R580 series or newer (no toolkit); Apple silicon through Metal; no Vulkan, so
@@ -16,7 +16,7 @@ import (
 
 // Version is the Runner release Door installs. Pinned, like Door's own stable version: Runner
 // releases often (three in two days), and a new one is tried on our garages before it moves here.
-const Version = "v1.25.0"
+const Version = "v1.27.0"
 
 // Port Runner serves on (its default). Loopback only by design; the GarageAI tunnel reaches it there.
 const Port = 8080
@@ -147,7 +147,11 @@ func Assess(m Machine) Assessment {
 	// should not get a 2.6 GB model because it is the only one on the list), or it cannot call tools
 	// where our pick can: agents are most of the traffic, and a 16 GB Mac should keep Granite 4.1 3B
 	// over Nemotron Bolt E4B (text only, no fidelity measurement yet; Runner 1.7.1).
-	if v, ok := validatedModel(a.Backend, modelBudget); ok && v.SizeGB >= a.Model.SizeGB*0.75 && (v.Tools || !a.Model.Tools) {
+	// On a Mac our own pick stays: Runner 1.26 validated many more files on Metal, but for correct
+	// output, not speed. The largest that fits is often a dense one (Devstral 24B for 32 GB) that
+	// reads every weight per token, where Qwen3 30B-A3B gives 57 tokens/s on an M5 Pro (garage-m5,
+	// 2026-12). The operator can still choose any of them with --model.
+	if v, ok := validatedModel(a.Backend, modelBudget); ok && a.Backend != "Metal" && v.SizeGB >= a.Model.SizeGB*0.75 && (v.Tools || !a.Model.Tools) {
 		a.Model = v
 	}
 

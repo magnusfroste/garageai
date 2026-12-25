@@ -28,8 +28,8 @@ type tierRow struct {
 	Bytes        int64    `json:"bytes"`
 	Licence      string   `json:"licence"`
 	// FailsFidelity: Runner's own claim for the row says the file fails its fidelity bar against
-	// the parent model ("fails the fidelity bar", "runs below the fidelity bar", "8x the bar": the
-	// wordings gen-tiers.py knows); it runs, but should not be sold.
+	// the parent model ("fails the fidelity bar", "runs below the fidelity bar", "8x the bar",
+	// "outside the 0.05 bar": the wordings gen-tiers.py knows); it runs, but should not be sold.
 	FailsFidelity bool                `json:"fails_fidelity"`
 	Pass          map[string]tierPass `json:"pass"` // backend (cpu, cuda, metal) -> its passing gate
 }
@@ -112,6 +112,13 @@ func (r tierRow) shortQuant() string {
 	return strings.TrimSuffix(r.File[strings.LastIndex(r.File, "/")+1:], ".gguf")
 }
 
+// needsOptIn: Runner uses this backend for the model only with an environment variable that Door's
+// service does not set, and runs it on the processor otherwise. Inkling 2 Mini on CUDA needs
+// RUNNER_INKLING2_CUDA=1 (MANUAL, 1.25.0 to 1.27.0; Metal is automatic since 1.27.0).
+func (r tierRow) needsOptIn(backend string) bool {
+	return backend == "cuda" && strings.HasPrefix(r.ID, "inkling-2-")
+}
+
 // cpuMaxGB: the largest file recommended on the CPU. Decode there is bounded by memory bandwidth
 // over the file size: a 7 GB file reads at most about 5 tokens/s on a laptop's dual-channel RAM, a
 // 5.3 GB one about 7, so Granite 4.2 8B is preferred over Gemma 4 12B (Runner 1.15.0 passes both).
@@ -125,7 +132,7 @@ func validatedModel(backend string, budgetGB float64) (Model, bool) {
 	key := strings.ToLower(backend)
 	var fit []tierRow
 	for _, r := range tierRows {
-		if _, ok := r.Pass[key]; !ok || !r.chatModel() || !r.sellable() || !r.fetchable() {
+		if _, ok := r.Pass[key]; !ok || !r.chatModel() || !r.sellable() || !r.fetchable() || r.needsOptIn(key) {
 			continue
 		}
 		gb := float64(r.Bytes) / 1e9

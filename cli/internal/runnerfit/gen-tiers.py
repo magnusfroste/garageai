@@ -18,9 +18,12 @@ REPO = "Joakimpalm-Zen/xyntetik-runner"
 
 # How a claim says the row's own file misses the bar against its parent. "fails the fidelity bar"
 # is the usual wording; Runner has also written "runs below the fidelity bar" (1.12), "fails the
-# 0.05 bar" and "Nx the bar" (a mean KLD multiple, 1.15). Not "below the bar" alone: a passing
-# row uses it for its siblings.
-FAILS = re.compile(r"fails the (fidelity|0\.05) bar|runs below the fidelity bar|\b\d+x the bar\b")
+# 0.05 bar", "Nx the bar" (a mean KLD multiple, 1.15) and "outside the 0.05 bar" (1.27, Qwen4 Q2_K
+# at 0.23), "0.0526, over the bar", "missed the publisher fidelity bar" and "does not pass the
+# current fidelity bar". Not "below the bar" alone: a passing row uses it for its siblings.
+FAILS = re.compile(
+    r"(fails|outside) the (fidelity|0\.05) bar|runs below the fidelity bar|\b\d+x the bar\b"
+    r"|\d, over the bar\b|missed the publisher fidelity bar|does not pass the current fidelity bar")
 
 
 def upstream(version):
