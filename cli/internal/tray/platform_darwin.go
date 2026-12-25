@@ -65,10 +65,9 @@ func InstallLoginItem(start bool) error {
 	}
 	if start {
 		dom := fmt.Sprintf("gui/%d", os.Getuid())
-		_ = exec.Command("launchctl", "bootout", dom+"/"+loginLabel).Run()
-		if out, err := exec.Command("launchctl", "bootstrap", dom, p).CombinedOutput(); err != nil {
-			return fmt.Errorf("launchctl bootstrap: %v %s", err, strings.TrimSpace(string(out)))
-		}
+		// A login item switched off in launchd cannot be loaded; installing it means it is wanted.
+		_ = exec.Command("launchctl", "enable", dom+"/"+loginLabel).Run()
+		return service.LaunchdReplace(dom, loginLabel, p)
 	}
 	return nil
 }
