@@ -16,12 +16,15 @@ func TestAssess(t *testing.T) {
 		{"Torbjörn: Ryzen laptop, Windows, no usable GPU (validated on CPU, calls tools)", Machine{GOOS: "windows", GOARCH: "amd64", MemoryGB: 16}, CPUOnly, "CPU", "ibm-granite/granite-4.2-8b-GGUF:granite-4.2-8b-Q4_K_M"},
 		{"w11: 4 GB VM", Machine{GOOS: "windows", GOARCH: "amd64", MemoryGB: 4}, CPUOnly, "CPU", gemmaSmoke.HF},
 		{"RTX 3070 8 GB, new driver", Machine{GOOS: "windows", GOARCH: "amd64", MemoryGB: 32, GPUs: []GPU{{Vendor: "nvidia", Name: "RTX 3070", MemoryMB: 8192, Driver: "581.15"}}}, Fit, "CUDA", "ibm-granite/granite-4.2-8b-GGUF:granite-4.2-8b-Q4_K_M"}, // validated on CUDA, calls tools
-		// Runner 1.25.0: Inkling 2 Mini (selective NVFP4 mix, 14.3 GB, calls tools) replaces Qwen3 30B-A3B on a 24 GB card.
-		{"RTX 4090 24 GB", Machine{GOOS: "linux", GOARCH: "amd64", MemoryGB: 64, GPUs: []GPU{{Vendor: "nvidia", Name: "RTX 4090", MemoryMB: 24564, Driver: "580.65"}}}, Fit, "CUDA", "Joakimpalm-Zen/Inkling-2-Mini-selective-Q6_K-expNVFP4-mix-GGUF:Inkling-2-Mini-selective-q6_k-expnvfp4-mix"},
+		// Not Inkling 2 Mini, the pick at Runner 1.25.0: on CUDA it runs on the processor unless RUNNER_INKLING2_CUDA=1 is set.
+		{"RTX 4090 24 GB", Machine{GOOS: "linux", GOARCH: "amd64", MemoryGB: 64, GPUs: []GPU{{Vendor: "nvidia", Name: "RTX 4090", MemoryMB: 24564, Driver: "580.65"}}}, Fit, "CUDA", qwen30.HF},
 		{"old NVIDIA driver falls back to CPU", Machine{GOOS: "linux", GOARCH: "amd64", MemoryGB: 16, GPUs: []GPU{{Vendor: "nvidia", Name: "GTX 1080", MemoryMB: 8192, Driver: "535.104"}}}, CPUOnly, "CPU", "ibm-granite/granite-4.2-8b-GGUF:granite-4.2-8b-Q4_K_M"},
 		{"M1 8 GB", Machine{GOOS: "darwin", GOARCH: "arm64", MemoryGB: 8, GPUs: []GPU{{Vendor: "apple", Name: "Apple M1", UnifiedMemory: true}}}, Fit, "Metal", granite.HF},
-		// Nemotron Bolt E4B is validated on Metal and larger, but cannot call tools: Granite 4.1 3B stays.
+		// Runner 1.27.0 validates larger files on Metal (Gemma 4 12B, Devstral 24B, Nemotron 30B-A3B), for
+		// correct output, not speed: our own picks stay on a Mac.
 		{"M4 16 GB", Machine{GOOS: "darwin", GOARCH: "arm64", MemoryGB: 16, GPUs: []GPU{{Vendor: "apple", Name: "Apple M4", UnifiedMemory: true}}}, Fit, "Metal", granite.HF},
+		{"M5 32 GB (not the dense Devstral 24B)", Machine{GOOS: "darwin", GOARCH: "arm64", MemoryGB: 32, GPUs: []GPU{{Vendor: "apple", Name: "Apple M5", UnifiedMemory: true}}}, Fit, "Metal", qwen30.HF},
+		{"M5 Pro 48 GB (garage-m5)", Machine{GOOS: "darwin", GOARCH: "arm64", MemoryGB: 48, GPUs: []GPU{{Vendor: "apple", Name: "Apple M5 Pro", UnifiedMemory: true}}}, Fit, "Metal", qwen30.HF},
 		{"M4 Max 64 GB", Machine{GOOS: "darwin", GOARCH: "arm64", MemoryGB: 64, GPUs: []GPU{{Vendor: "apple", Name: "Apple M4 Max", UnifiedMemory: true}}}, Fit, "Metal", qwen30.HF},
 		{"Ollama already serves", Machine{GOOS: "darwin", GOARCH: "arm64", MemoryGB: 16, GPUs: []GPU{{Vendor: "apple"}}, Runtimes: []string{"ollama"}}, KeepCurrent, "Metal", granite.HF},
 		{"DGX Spark: linux/arm64", Machine{GOOS: "linux", GOARCH: "arm64", MemoryGB: 128}, Unsupported, "CPU", ""},
@@ -42,7 +45,7 @@ func TestAssess(t *testing.T) {
 // not replace a pick that has it.
 func TestValidatedModel(t *testing.T) {
 	m, ok := validatedModel("Metal", 9.6)
-	if !ok || m.HF != "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:Nemotron-3.5-Bolt-E4B-Q4_K_M" || m.Tools {
+	if !ok || m.HF != "google/gemma-4-12B-it-qat-q4_0-gguf:gemma-4-12b-it-qat-q4_0" || !m.Tools {
 		t.Fatalf("Metal: %+v %v", m, ok)
 	}
 	if m, ok := validatedModel("CPU", 9.6); !ok || !m.Tools {
@@ -95,11 +98,15 @@ func TestValidatedModelSellableOnly(t *testing.T) {
 // bar (Runner 1.15.0), and Hemmingway's CC-BY-NC-4.0 forbids selling its answers.
 func TestNotSellableRows(t *testing.T) {
 	want := map[string]bool{
-		"qwen3.8-27b-gsq-rco-iq3_s-recovered": true, // "0.41 mean KLD ..., 8x the bar"; was the CUDA 16 GB pick at 1.10.0
-		"granite-4.2-30b-q4_k_m":              true, // "runs below the fidelity bar"; calls tools, would take a 24 GB card
-		"qwen3.6-27b-q4_k_m":                  true, // "runs below the fidelity bar"
-		"mellum2.1-12b-a2.5b-thinking-q4_k_m": true, // "fails the 0.05 bar"
-		"hemmingway-1.5-q8_0":                 true, // passes, but non-commercial
+		"qwen3.8-27b-gsq-rco-iq3_s-recovered": true,  // "0.41 mean KLD ..., 8x the bar"; was the CUDA 16 GB pick at 1.10.0
+		"granite-4.2-30b-q4_k_m":              true,  // "runs below the fidelity bar"; calls tools, would take a 24 GB card
+		"qwen3.6-27b-q4_k_m":                  true,  // "runs below the fidelity bar"
+		"mellum2.1-12b-a2.5b-thinking-q4_k_m": true,  // "fails the 0.05 bar"
+		"qwen4-35b-a3b-q2_k-bartowski":        true,  // "outside the 0.05 bar" (0.23); would take a 64 GB Mac
+		"muse-glimmer-1.5-30b-int4-q4_k":      true,  // "missed the publisher fidelity bar"
+		"apertus-8b-instruct-2509-q4_k_m":     true,  // "0.0526, over the bar"
+		"qwen3.6-27b-q8_0":                    false, // "above the bar" is its top-1 agreement
+		"hemmingway-1.5-q8_0":                 true,  // passes, but non-commercial
 		"granite-4.2-30b-q8_0":                false,
 		"deepseek-v2-lite-chat-q6_k":          false, // "both below the bar" is about its siblings
 	}
@@ -115,9 +122,15 @@ func TestNotSellableRows(t *testing.T) {
 	if seen != len(want) {
 		t.Errorf("found %d of %d rows in tiers.json", seen, len(want))
 	}
-	// The 16 GB card that got the 8x-the-bar Qwen3.8-27B at 1.10.0, then Gemma 4 12B, gets Inkling 2 Mini at 1.25.0.
-	if m, _ := validatedModel("CUDA", 16); m.HF != "Joakimpalm-Zen/Inkling-2-Mini-selective-Q6_K-expIQ3_XXS-mix-GGUF:Inkling-2-Mini-selective-q6_k-expiq3_xxs-mix" {
+	// The 16 GB card got the 8x-the-bar Qwen3.8-27B at 1.10.0 and Inkling 2 Mini, which needs an opt-in
+	// variable to use the card, at 1.25.0. It gets Gemma 4 12B, and no CUDA budget gets Inkling.
+	if m, _ := validatedModel("CUDA", 16); m.HF != "google/gemma-4-12B-it-qat-q4_0-gguf:gemma-4-12b-it-qat-q4_0" {
 		t.Errorf("CUDA 16 GB: %s", m.HF)
+	}
+	for budget := 1.0; budget <= 128; budget += 0.5 {
+		if m, _ := validatedModel("CUDA", budget); strings.Contains(m.HF, "Inkling-2") {
+			t.Fatalf("CUDA %.1f GB recommends %s, which would run on the processor", budget, m.HF)
+		}
 	}
 }
 

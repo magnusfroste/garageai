@@ -1,5 +1,5 @@
 {
- "source": "Joakimpalm-Zen/xyntetik-runner docs/model-tiers.json at v1.25.0 (tier1 and tier2, single-file rows with a recorded pass, passing backends only; licence and whether the row's claim says it fails the fidelity bar)",
+ "source": "Joakimpalm-Zen/xyntetik-runner docs/model-tiers.json at v1.27.0 (tier1 and tier2, single-file rows with a recorded pass, passing backends only; licence and whether the row's claim says it fails the fidelity bar)",
  "schema": "xyntetik.runner.model-tiers.v1",
  "rows": [
   {
@@ -21,6 +21,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -43,6 +48,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -71,6 +81,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -100,9 +115,9 @@
      "runner_version": "1.24.0"
     },
     "metal": {
-     "date": "2026-12-10",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.24.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -125,6 +140,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -147,6 +167,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -169,6 +194,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -197,6 +227,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -224,6 +259,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -246,6 +286,11 @@
      "date": "2026-11-21",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.21.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -269,6 +314,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -290,7 +340,12 @@
     "cuda": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -313,6 +368,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -335,6 +395,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -357,6 +422,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -384,6 +454,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -406,6 +481,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -428,6 +508,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -457,9 +542,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -487,6 +572,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -509,6 +599,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -531,6 +626,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -553,6 +653,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -575,6 +680,11 @@
      "date": "2026-10-24",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.5.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -602,6 +712,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -623,7 +738,7 @@
     "cpu": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
     },
     "cuda": {
      "date": "2026-11-26",
@@ -631,9 +746,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -655,7 +770,12 @@
     "cpu": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -685,9 +805,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -706,6 +826,11 @@
    "bytes": 7702565088,
    "sha256": "404857e776114baada71a08ebd3bba79d721ec7fca99705e7e7b892ae8bc583f",
    "pass": {
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-13",
      "device_class": "linux-x86_64-cuda",
@@ -734,9 +859,9 @@
    "sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -766,19 +891,19 @@
    "sha256": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
     },
     "cuda": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
     }
    }
   },
@@ -798,9 +923,9 @@
    "sha256": "0c6e8955788b1253f418c354a4bdc4cf507b8cfe49c48bb10c7c58ae713cfa2a",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -830,9 +955,9 @@
    "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -861,6 +986,11 @@
    "bytes": 1751882848,
    "sha256": "70fa97127815cffc3e5dd004976c8986fca1011c74bb8fd581c784cdc00b9760",
    "pass": {
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-13",
      "device_class": "linux-x86_64-cuda",
@@ -884,9 +1014,9 @@
    "sha256": "7185d306cf45956c8c017cd0d3b05ecc6bc18b3ea8eb5c240dce40e87563db7f",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -916,9 +1046,9 @@
    "sha256": "d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -948,9 +1078,9 @@
    "sha256": "76fbf02f6fe92af57dbd818409bc8a0240026f1f3609bb405c3be94c973fb823",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -980,9 +1110,9 @@
    "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -1011,6 +1141,11 @@
    "bytes": 8565372288,
    "sha256": "68a9d338961e9cc47362649e703fd67b4f4eb616a16d97b9c2c458aea4e3db7a",
    "pass": {
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-12",
      "device_class": "linux-x86_64-cuda",
@@ -1032,12 +1167,17 @@
     "text"
    ],
    "licence": "apache-2.0",
-   "fails_fidelity": false,
+   "fails_fidelity": true,
    "repo": "bartowski/swiss-ai_Apertus-8B-Instruct-2509-GGUF",
    "file": "swiss-ai_Apertus-8B-Instruct-2509-Q4_K_M.gguf",
    "bytes": 5057885568,
    "sha256": "5901007f15aec9aabeea401cbe65559671166fc851bbdf8c26f56c2b61e9cd1d",
    "pass": {
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-12",
      "device_class": "linux-x86_64-cuda",
@@ -1065,6 +1205,11 @@
    "bytes": 8567121856,
    "sha256": "dea904ad80cd725ec89962abae464477f5d8114d1f4377514f381f7dc2ed202d",
    "pass": {
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-13",
      "device_class": "linux-x86_64-cuda",
@@ -1093,9 +1238,9 @@
    "sha256": "a009111abf2865b7aad1e66326a6c772cddc29bccd22898f470292068b27bb59",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -1118,16 +1263,16 @@
     "text"
    ],
    "licence": "apache-2.0",
-   "fails_fidelity": false,
+   "fails_fidelity": true,
    "repo": "unsloth/granite-4.0-h-micro-GGUF",
    "file": "granite-4.0-h-micro-Q4_K_M.gguf",
    "bytes": 1942564800,
    "sha256": "1f21ba20ca249f6de1b7fcc436d95bba80a11d40060532bf6eb0c6a9e54e5d28",
    "pass": {
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-13",
@@ -1156,6 +1301,11 @@
    "bytes": 29208731296,
    "sha256": "0bb743311ee5d58eeeeff67d42d0e62a52347539e825ceb320d1a2178003f47b",
    "pass": {
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-21",
      "device_class": "linux-x86_64-cuda",
@@ -1183,6 +1333,11 @@
    "bytes": 29208731872,
    "sha256": "6862a4df34d209fc83d454f491460a4ebac23d1778c563b3266acf81bcd2397e",
    "pass": {
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-06",
      "device_class": "linux-x86_64-cuda",
@@ -1210,6 +1365,11 @@
    "bytes": 37802149280,
    "sha256": "de46c4baf4b4dd85ea438bb0f757f21c38841a353506579979bba114311658c3",
    "pass": {
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-05",
      "device_class": "linux-x86_64-cuda",
@@ -1237,6 +1397,11 @@
    "bytes": 36902368928,
    "sha256": "851fdec9d87d689342c3df04e509de4565ac3a96a226f06e7b12af651311b5ef",
    "pass": {
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    },
     "cpu": {
      "date": "2026-11-06",
      "device_class": "linux-x86_64-cuda",
@@ -1269,6 +1434,11 @@
      "date": "2026-11-03",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.12.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1291,6 +1461,11 @@
      "date": "2026-11-04",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.12.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1319,6 +1494,11 @@
      "date": "2026-11-11",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.16.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1342,6 +1522,11 @@
      "date": "2026-11-04",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.12.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1364,6 +1549,11 @@
      "date": "2026-11-04",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.12.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1391,6 +1581,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1418,6 +1613,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1440,6 +1640,11 @@
      "date": "2026-11-11",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.16.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     },
     "cpu": {
      "date": "2026-11-05",
@@ -1467,6 +1672,11 @@
      "date": "2026-11-11",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.16.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1489,6 +1699,11 @@
      "date": "2026-11-10",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.16.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1516,6 +1731,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1543,6 +1763,11 @@
      "date": "2026-11-04",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.12.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1570,6 +1795,11 @@
      "date": "2026-11-06",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.13.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1599,9 +1829,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1631,9 +1861,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1656,6 +1886,11 @@
      "date": "2026-11-01",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.10.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1678,6 +1913,11 @@
      "date": "2026-11-01",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.10.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1700,6 +1940,11 @@
      "date": "2026-11-01",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.10.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1722,6 +1967,11 @@
      "date": "2026-11-01",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.10.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1745,6 +1995,11 @@
      "date": "2026-11-01",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.10.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1768,6 +2023,11 @@
      "date": "2026-11-01",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.10.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1791,6 +2051,11 @@
      "date": "2026-11-02",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.11.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1814,6 +2079,40 @@
      "date": "2026-11-02",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.11.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    }
+   }
+  },
+  {
+   "id": "nemochonk-nano-95b-a7b-preview-q8_0-mxfp4",
+   "model": "NemoChonk Nano 95B A7B Preview (Mistral AI)",
+   "tier": "tier2",
+   "quantization": "Q8_0 matrices and MXFP4 routed experts",
+   "features": [
+    "text",
+    "reasoning",
+    "mtp"
+   ],
+   "licence": "mistral-5-ecosystem-open-weight-license",
+   "fails_fidelity": false,
+   "repo": "Joakimpalm-Zen/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-GGUF",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf",
+   "bytes": 55111639040,
+   "sha256": "665402a6e147818dce7bf86423c3665c0b0d7bc9fbec5b9444882eabe08d953b",
+   "pass": {
+    "cuda": {
+     "date": "2026-12-18",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.26.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1836,6 +2135,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1860,9 +2164,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1890,6 +2194,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1912,6 +2221,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1936,9 +2250,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1961,6 +2275,11 @@
      "date": "2026-11-26",
      "device_class": "macos-arm64-metal",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -1983,6 +2302,11 @@
      "date": "2026-10-30",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.8.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2012,9 +2336,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2044,9 +2368,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2076,9 +2400,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2108,9 +2432,9 @@
      "runner_version": "1.22.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-19",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2133,6 +2457,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2155,6 +2484,11 @@
      "date": "2026-11-26",
      "device_class": "windows-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2177,6 +2511,11 @@
      "date": "2026-10-30",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.7.1"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2204,6 +2543,11 @@
      "date": "2026-11-05",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.13.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2231,6 +2575,11 @@
      "date": "2026-11-11",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.16.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2258,6 +2607,11 @@
      "date": "2026-11-11",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.16.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2286,6 +2640,11 @@
      "date": "2026-11-26",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2314,6 +2673,11 @@
      "date": "2026-11-26",
      "device_class": "linux-x86_64-cuda",
      "runner_version": "1.22.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2336,12 +2700,17 @@
     "cpu": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
     },
     "cuda": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2364,12 +2733,17 @@
     "cpu": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
     },
     "cuda": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
+    },
+    "metal": {
+     "date": "2026-12-19",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2400,9 +2774,9 @@
      "runner_version": "1.21.0"
     },
     "metal": {
-     "date": "2026-11-26",
+     "date": "2026-12-20",
      "device_class": "macos-arm64-metal",
-     "runner_version": "1.22.0"
+     "runner_version": "1.26.0"
     }
    }
   },
@@ -2426,12 +2800,117 @@
     "cpu": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
     },
     "cuda": {
      "date": "2026-12-12",
      "device_class": "linux-x86_64-cuda",
-     "runner_version": "1.24.0"
+     "runner_version": "1.25.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    }
+   }
+  },
+  {
+   "id": "qwen4-35b-a3b-q2_k-bartowski",
+   "model": "Qwen4-35B-A3B",
+   "tier": "tier2",
+   "quantization": "Q2_K (single file, Q4_0 n-gram table)",
+   "features": [
+    "text",
+    "reasoning",
+    "tools:qwen4"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": true,
+   "repo": "bartowski/Qwen4-35B-A3B-GGUF",
+   "file": "Qwen4-35B-A3B-Q2_K.gguf",
+   "bytes": 26324848928,
+   "sha256": "0a98f11243e76e070c462fd51d9abec300c39e03c13f0cb3010ae990b6d35bb9",
+   "pass": {
+    "cpu": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.25.0"
+    },
+    "cuda": {
+     "date": "2026-12-12",
+     "device_class": "linux-x86_64-cuda",
+     "runner_version": "1.25.0"
+    },
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    }
+   }
+  },
+  {
+   "id": "muse-glimmer-1.5-30b-int4-q4_k",
+   "model": "Muse-Glimmer-1.5-30B",
+   "tier": "tier2",
+   "quantization": "INT4-Q4_K (Meta)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": true,
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "bytes": 15686273440,
+   "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+   "pass": {
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    }
+   }
+  },
+  {
+   "id": "muse-glimmer-1.5-30b-ud-q5_k_xl",
+   "model": "Muse-Glimmer-1.5-30B",
+   "tier": "tier2",
+   "quantization": "UD-Q5_K_XL (Unsloth)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "file": "Muse-Glimmer-1.5-30B-UD-Q5_K_XL.gguf",
+   "bytes": 21777060128,
+   "sha256": "875403b2b9fa8764ad62953b323f196814361ef3067f50e645f329f31869cb54",
+   "pass": {
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
+    }
+   }
+  },
+  {
+   "id": "muse-glimmer-1.5-30b-q8_0",
+   "model": "Muse-Glimmer-1.5-30B",
+   "tier": "tier2",
+   "quantization": "Q8_0 (Unsloth)",
+   "features": [
+    "text"
+   ],
+   "licence": "apache-2.0",
+   "fails_fidelity": false,
+   "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "file": "Muse-Glimmer-1.5-30B-Q8_0.gguf",
+   "bytes": 29612982336,
+   "sha256": "3ecb6a111c87cd1ebf51898b2f5472d2d4faeb639ca9dfa058d34fac19a3e77f",
+   "pass": {
+    "metal": {
+     "date": "2026-12-20",
+     "device_class": "macos-arm64-metal",
+     "runner_version": "1.26.0"
     }
    }
   }
