@@ -81,7 +81,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dl" && cp garageai "$RUNNER_TEMP/dl/garageai-$(go env GOOS)-$(go env GOARCH)"
           (cd "$RUNNER_TEMP/dl" && shasum -a 256 garageai-* > SHA256SUMS)
           go run ./internal/testutil/fileserver "$RUNNER_TEMP/dl" 127.0.0.1:8765 &
-          sleep 1
+          # It compiles first, which took more than a second on a busy Mac (2026-12-25).
+          curl -s -o /dev/null --retry 60 --retry-delay 1 --retry-connrefused http://127.0.0.1:8765/SHA256SUMS
           sudo chown root /usr/local/bin && sudo chmod 755 /usr/local/bin && ! test -w /usr/local/bin
           mkdir -p ~/.local/bin && echo '#!/bin/sh' > ~/.local/bin/garageai && chmod +x ~/.local/bin/garageai   # an old copy, as on Macs updated before
           GARAGEAI_BRIDGE_DOWNLOAD_BASE=http://127.0.0.1:8765 sh install.sh < /dev/null
