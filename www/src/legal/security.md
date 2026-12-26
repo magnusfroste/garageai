@@ -22,9 +22,23 @@ services:
   runtime's own API key, and only if you set one (for example vLLM's `--api-key`): the gateway
   needs it to call your runtime.
 
-Both run as root (Administrator on Windows), because installing services needs it. Their
-configuration and the tunnel key are readable by root only. `garageai uninstall` removes
-everything.
+Installing the services needs administrator rights once (`sudo`, or Administrator on Windows).
+After that, on macOS and Linux, what meets the network or reads what strangers write runs
+**without rights on your machine** (since Door v1.9.0):
+
+| Process | Runs as | Why |
+|---|---|---|
+| Xyntetik Runner, when Door installed it | its own account (`_garageairunner` on macOS, `garageai-runner` on Linux) | It reads buyers' prompts. It can write its own model folder and nothing else of yours; on Linux, systemd also hides home directories from it. |
+| The tunnel's network half | its own account (`_garageaitunnel` or `garageai-tunnel`) | It holds the connection to the gateway and passes requests to the runtime. |
+| The tunnel service | administrator | Reads the power meter and sends a heartbeat when you pause. It takes nothing from the network, only timings from the network half. |
+| The heartbeat | administrator, for a moment every 5 minutes | Reports to the portal and updates Door and Runner. |
+
+The two accounts have no password, no shell and no home, and are not in your user's group.
+`ps -axo user,command | grep -i garageai` shows who runs what. When Door moves an existing Runner
+off administrator rights, it measures the speed before and after, and goes back if Runner does not
+start or is clearly slower; the garage's page then says so. On Windows, Runner and the tunnel
+still run as SYSTEM. The configuration and the tunnel key are readable by the administrator only.
+`garageai uninstall` removes the services, Door's settings and the tunnel's account.
 
 ## What can reach your computer through the tunnel
 
