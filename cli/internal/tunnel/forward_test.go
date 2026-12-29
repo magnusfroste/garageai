@@ -80,3 +80,34 @@ func TestForwardStreamsWithoutBuffering(t *testing.T) {
 		t.Fatalf("first chunk arrived after %v: the forward buffers the stream", firstAt)
 	}
 }
+
+// closesAfter is a request body that Go's server has closed as soon as its bytes were read.
+type closesAfter struct{ r io.Reader }
+
+func (c closesAfter) Read(p []byte) (int, error) {
+	n, err := c.r.Read(p)
+	if err == io.EOF {
+		err = http.ErrBodyReadAfterClose
+	}
+	return n, err
+}
+func (closesAfter) Close() error { return nil }
+
+// A runtime that answers at once must not have its answer cut: see headCapture.Read.
+func TestAnswerNotCutWhenBodyCloses(t *testing.T) {
+	const q = `{"model":"m","stream":true}`
+	h := &headCapture{r: closesAfter{strings.NewReader(q)}, left: int64(len(q))}
+	if b, err := io.ReadAll(h); err != nil || string(b) != q || requestModel(h.buf) != "m" {
+		t.Fatalf("known length: %q %v", b, err)
+	}
+	// Unknown length (chunked): only the body itself knows its end, so its error must come through.
+	h = &headCapture{r: closesAfter{strings.NewReader(q)}, left: -1}
+	if _, err := io.ReadAll(h); err != http.ErrBodyReadAfterClose {
+		t.Fatalf("unknown length: %v", err)
+	}
+	// A body cut short is still an error, not a complete question.
+	h = &headCapture{r: closesAfter{strings.NewReader(q[:5])}, left: int64(len(q))}
+	if _, err := io.ReadAll(h); err == nil {
+		t.Fatal("a body cut short passed as complete")
+	}
+}

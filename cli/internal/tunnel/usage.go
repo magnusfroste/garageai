@@ -17,12 +17,24 @@ func InFlight() int64 { return inFlight.Load() }
 // headCapture passes a request body through unchanged and keeps its first KB, where the JSON's
 // "model" is (OpenAI, Anthropic and Ollama bodies all put it near the start).
 type headCapture struct {
-	r   io.ReadCloser
-	buf []byte
+	r    io.ReadCloser
+	left int64 // bytes still to come by Content-Length; -1 when unknown
+	buf  []byte
 }
 
+// Read ends the body itself once all of Content-Length has passed. After the last byte the proxy
+// reads once more, to see that nothing follows; if the runtime has begun its answer by then, Go's
+// server has closed the body, the read fails, and the proxy drops the connection in the middle of
+// the answer (found 2026-12-29: about 1.5 % of answers on a busy machine with a runtime that
+// answers at once, none seen with one that takes 20 ms).
 func (h *headCapture) Read(p []byte) (int, error) {
+	if h.left == 0 {
+		return 0, io.EOF
+	}
 	n, err := h.r.Read(p)
+	if h.left > 0 {
+		h.left -= int64(n)
+	}
 	if room := 1024 - len(h.buf); room > 0 && n > 0 {
 		k := n
 		if k > room {
