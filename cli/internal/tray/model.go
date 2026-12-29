@@ -176,8 +176,15 @@ func Build(s Snapshot) Menu {
 	sep()
 	act("Open My garage…", "open-garage")
 	act("Check this machine…", "doctor")
+	if s.Pause != nil {
+		act("Resume…", "resume")
+	} else if !pausedByAdmin(s) { // a pause of ours that resume does not lift: neither would help
+		act("Pause…", "pause")
+	}
 	sep()
 	tail(&items, s)
+	sep()
+	act("Uninstall GarageAI Door…", "uninstall")
 
 	tip := "GarageAI · " + name + " · " + word
 	if len(tip) > 120 {
@@ -253,8 +260,8 @@ func state(s Snapshot) (Level, string, string) {
 	if len(st.Models) == 0 {
 		return Problem, "Needs you", runtimeName(st.Runtime) + " does not answer"
 	}
-	if p := st.Portal; p != nil && p.PausedBy == "admin" {
-		why := p.PausedReason
+	if pausedByAdmin(s) {
+		why := st.Portal.PausedReason
 		if why == "" {
 			why = "ask support@garageai.eu; garageai resume does not lift this"
 		}
@@ -267,6 +274,10 @@ func state(s Snapshot) (Level, string, string) {
 		return Serving, "Serving", ""
 	}
 	return Live, "Live", ""
+}
+
+func pausedByAdmin(s Snapshot) bool {
+	return s.Status != nil && s.Status.Portal != nil && s.Status.Portal.PausedBy == "admin"
 }
 
 func lastHour(samples []tunnel.Sample, now time.Time) (n int, last time.Time) {

@@ -89,7 +89,7 @@ func pauseCmd(args []string) int {
 	if p.Until != nil {
 		until = "until " + p.Until.Local().Format("15:04") + " or garageai resume"
 	}
-	fmt.Printf("✓ Paused (%s): the portal drains this garage within a minute, buyers go elsewhere, no alerts. %s.\n", strings.TrimSpace(p.Reason+" "), until)
+	fmt.Printf("✓ Paused (%s): the portal drains this garage within a minute, buyers go elsewhere, no alerts. It lasts %s.\n", strings.TrimSpace(p.Reason+" "), until)
 	return beatNow()
 }
 

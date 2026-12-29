@@ -83,11 +83,12 @@ func openURL(u string) error {
 	return exec.Command("rundll32", "url.dll,FileProtocolHandler", u).Start()
 }
 
-// openDoctor runs `garageai doctor` in a new PowerShell window that stays open.
-func openDoctor() error {
+// openTerminal runs `garageai <command>` in a new PowerShell window that stays open; command is one
+// of Do's fixed words. The title must not be just "GarageAI": RemoveLoginItem ends the icon by it.
+func openTerminal(command string) error {
 	exe := strings.ReplaceAll(self(), "'", "''")
 	c := exec.Command("cmd.exe")
-	c.SysProcAttr = &syscall.SysProcAttr{CmdLine: `cmd.exe /c start "GarageAI doctor" powershell.exe -NoExit -NoProfile -Command "& '` + exe + `' doctor"`}
+	c.SysProcAttr = &syscall.SysProcAttr{CmdLine: `cmd.exe /c start "GarageAI ` + command + `" powershell.exe -NoExit -NoProfile -Command "& '` + exe + `' ` + command + `"`}
 	return c.Start()
 }
 

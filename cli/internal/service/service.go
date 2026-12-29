@@ -207,9 +207,12 @@ func Remove() {
 	}
 	RemoveTunnel()
 	_ = RemoveAccount(TunnelAccount()) // Runner's stays, as Runner and its models do
-	os.Remove(ConfigPath())
-	os.Remove(PublicPath())
-	os.Remove(StatusPath())
+	dir := filepath.Dir(ConfigPath())
+	for _, f := range []string{ConfigPath(), PublicPath(), StatusPath(), PauseStatePath(), resumedPath(), UpdateStatePath(), ServeOnBatteryPath(),
+		filepath.Join(dir, "models.json"), filepath.Join(dir, "energy.json"), filepath.Join(dir, "forward-stats.json")} {
+		os.Remove(f)
+	}
+	os.Remove(dir) // only when empty: on Windows the program lives there too
 	if runtime.GOOS != "windows" {
 		os.Remove(BinaryPath())
 		os.Remove(filepath.Dir(BinaryPath())) // only when empty

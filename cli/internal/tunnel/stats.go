@@ -277,7 +277,7 @@ func recordRequests(next http.Handler) http.Handler {
 		rec := &recorder{ResponseWriter: w, start: time.Now()}
 		var reqHead *headCapture
 		if r.Body != nil {
-			reqHead = &headCapture{r: r.Body}
+			reqHead = &headCapture{r: r.Body, left: r.ContentLength}
 			r.Body = reqHead
 		}
 		countInFlight(1)

@@ -94,7 +94,7 @@ func offerTray(yes bool) {
 			fmt.Println("  Show GarageAI in the " + trayPlace() + " (status, today's requests, models): garageai tray --install")
 			return
 		}
-		fmt.Printf("  Show GarageAI in the %s? It shows the garage's status, today's requests and models, and only reads; it can't change anything. [Y/n] ", trayPlace())
+		fmt.Printf("  Show GarageAI in the %s? It shows the garage's status, today's requests and models, and does nothing by itself: Pause and Uninstall open a terminal where you confirm. [Y/n] ", trayPlace())
 		a, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 		if a = strings.TrimSpace(strings.ToLower(a)); a != "" && a != "y" && a != "yes" && a != "j" && a != "ja" {
 			fmt.Println("  Later: garageai tray --install")

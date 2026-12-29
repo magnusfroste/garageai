@@ -10,7 +10,7 @@ import (
 // window closes). Walks up the parents a few steps.
 type HowRun struct {
 	Service  bool   // started by launchd (pid 1) or systemd as a system service
-	UserSess bool   // macOS: a launchd user agent (parent pid 1, process not root)
+	UserSess bool   // macOS: a launchd user agent (parent pid 1, run by a person's account)
 	Terminal string // the shell or terminal app it runs under, "" if none
 }
 
@@ -21,8 +21,9 @@ func howRun(pid int) HowRun {
 	h := HowRun{}
 	ppid, pcmd := parentOf(pid)
 	if ppid <= 1 {
-		h.Service = ppid == 1 && processUID(pid) == 0
-		h.UserSess = ppid == 1 && processUID(pid) != 0
+		if ppid == 1 {
+			h.Service, h.UserSess = launchedAs(processUID(pid))
+		}
 		return h
 	}
 	cur := ppid
@@ -36,4 +37,11 @@ func howRun(pid int) HowRun {
 		cur, cmd = parentOf(cur)
 	}
 	return h
+}
+
+// launchedAs tells a system service from a login session by the uid a launchd job runs as. macOS
+// gives people 501 and up; root and service accounts are below, Runner's own among them (Door
+// v1.9.0 took that one for a login session: garage-m1 and garage-m4, 2026-12-29). -1 is unknown.
+func launchedAs(uid int) (service, userSession bool) {
+	return uid >= 0 && uid < 501, uid >= 501
 }

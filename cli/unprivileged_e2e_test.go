@@ -131,6 +131,30 @@ func TestE2ERunnerLeavesRoot(t *testing.T) {
 	if !waitRunner(root.Port, time.Minute) || userOf(t, bin+" -hf") != "root" {
 		t.Error("Runner is not back as root")
 	}
+
+	// uninstall --purge: no program, models or account left.
+	service.RemoveRunner()
+	if err := service.Purge(); err != nil {
+		t.Error("purge:", err)
+	}
+	for _, p := range []string{bin, service.RunnerHome()} {
+		if _, err := os.Stat(p); !os.IsNotExist(err) {
+			t.Errorf("%s is left after a purge (%v)", p, err)
+		}
+	}
+	// Asked in a new process: macOS answers user.Lookup from a cache inside this one.
+	if out, err := exec.Command("id", service.RunnerAccount()).CombinedOutput(); err == nil {
+		t.Errorf("the account %s is left after a purge: %s", service.RunnerAccount(), out)
+	}
+	if runtime.GOOS == "darwin" {
+		for _, rec := range []string{"/Users/", "/Groups/"} {
+			if out, err := exec.Command("dscl", ".", "-read", rec+service.RunnerAccount()).CombinedOutput(); err == nil {
+				t.Errorf("%s%s is left after a purge: %s", rec, service.RunnerAccount(), out)
+			} else if !strings.Contains(string(out), "eDSRecordNotFound") {
+				t.Errorf("dscl %s: %v %s", rec, err, out)
+			}
+		}
+	}
 }
 
 func TestE2ETunnelNetworkHalf(t *testing.T) {

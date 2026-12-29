@@ -86,9 +86,10 @@ func RemoveLoginItem(stop bool) error {
 
 func openURL(u string) error { return exec.Command("/usr/bin/open", u).Start() }
 
-// openDoctor runs `garageai doctor` in a new Terminal window.
-func openDoctor() error {
-	cmd := "'" + strings.ReplaceAll(self(), "'", `'\''`) + "' doctor"
+// openTerminal runs `garageai <command>` in a new Terminal window; command is one of Do's fixed
+// words. The window is Terminal's, not the icon's: an uninstall goes on after it has ended the icon.
+func openTerminal(command string) error {
+	cmd := "'" + strings.ReplaceAll(self(), "'", `'\''`) + "' " + command
 	as := strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(cmd)
 	return exec.Command("/usr/bin/osascript", "-e", `tell application "Terminal" to do script "`+as+`"`,
 		"-e", `tell application "Terminal" to activate`).Start()
