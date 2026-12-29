@@ -13,8 +13,10 @@ func Do(action string) (quit bool) {
 		_ = openURL(MyGarageURL)
 	case "connect":
 		_ = openURL(ConnectURL)
-	case "doctor":
-		_ = openDoctor()
+	case "doctor", "pause", "resume", "uninstall":
+		// In a terminal window, where the operator sees what happens, confirms and types the
+		// password: the icon has no rights of its own and never answers for them (no --yes).
+		_ = openTerminal(action)
 	case "login":
 		if LoginItemInstalled() {
 			_ = RemoveLoginItem(false)
@@ -28,7 +30,7 @@ func Do(action string) (quit bool) {
 	return false
 }
 
-// self is the binary the login item and the doctor window run.
+// self is the binary the login item and the terminal window run.
 func self() string {
 	p, err := os.Executable()
 	if err != nil {

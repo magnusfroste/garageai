@@ -243,11 +243,11 @@ func uninstall(args []string) int {
 		return 2
 	}
 	if !isAdmin() {
-		_ = tray.RemoveLoginItem(true) // the icon is the operator's: removed in their half
-		return asRootSimple("uninstall", args)
-	}
-	if runtime.GOOS == "windows" {
-		_ = tray.RemoveLoginItem(true)
+		code := asRootSimple("uninstall", args)
+		if code == 0 { // not when they answered no: the garage is still there, and so is its icon
+			_ = tray.RemoveLoginItem(true) // the icon is the operator's: removed in their half
+		}
+		return code
 	}
 	runner, _ := service.RunnerInstalled()
 	stopRunner := (runner && !o.keepRunner) || o.purge
@@ -271,6 +271,9 @@ func uninstall(args []string) int {
 		}
 	}
 	leaveMarket()
+	if runtime.GOOS == "windows" {
+		_ = tray.RemoveLoginItem(true) // run from an elevated window there is no other half
+	}
 	service.Remove()
 	service.RemoveLegacyScriptHeartbeat()
 	fmt.Println("  ✓ Heartbeat and tunnel removed. Nothing reaches this machine through GarageAI any more.")
@@ -288,11 +291,23 @@ func uninstall(args []string) int {
 		fmt.Printf("  · Runner's models are still in %s (%.0f GB): the same model is not downloaded again.\n", service.RunnerHome(), gb)
 		fmt.Println("    garageai uninstall --purge deletes them.")
 	}
-	if self, err := os.Executable(); err == nil {
-		fmt.Printf("  · The garageai command itself stays: delete %s if you do not want it.\n", self)
+	if p := commandLeft(); p != "" {
+		fmt.Printf("  · The garageai command itself stays: delete %s if you do not want it.\n", p)
 	}
 	fmt.Println("  Not coming back? Remove the garage under My garages in the portal.")
 	return 0
+}
+
+// commandLeft is the garageai the operator types, still there after an uninstall. Not always the
+// one running: the menu-bar icon starts the service's own copy, which Remove has deleted.
+func commandLeft() string {
+	self, _ := os.Executable()
+	for _, p := range []string{self, "/usr/local/bin/garageai"} {
+		if fi, err := os.Stat(p); p != "" && err == nil && fi.Mode().IsRegular() {
+			return p
+		}
+	}
+	return ""
 }
 
 // drainTime is what the portal needed to take a garage out of routing after a pause (14 s for

@@ -221,6 +221,9 @@ Four steps, from lightest to final. Tried on a MacBook (garage-m5) on 2026-12-29
 | Leave | `garageai uninstall` | your own runtime, if you had one | `garageai runtime install` if Door installed Runner, then `garageai connect` and choose the same garage |
 | Leave no trace | `garageai uninstall --purge`, then remove the garage under My garages | your own runtime, if you had one | install and connect as a new garage |
 
+On macOS and Windows the menu-bar icon has **Pause…**, **Resume…** and **Uninstall GarageAI Door…**
+too (since v1.9.1). They open a terminal with the same commands, where you confirm.
+
 **A pause stops buyers, not the tunnel.** Your own `mine/<garage>/...` address keeps working. To
 have nothing reach the machine, turn the services off too. It lasts through a restart.
 

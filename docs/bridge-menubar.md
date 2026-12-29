@@ -63,11 +63,12 @@ No. It adds no way in and no privilege; the rules it is built to:
   (no symlink) with a size limit.
 - **No network.** It opens no port and sends no request; the figures come from the portal through
   the heartbeat that already runs.
-- **Fixed actions only.** Open My garage (a fixed address), run `garageai doctor` in a terminal,
-  open at login on/off, hide. Text from a file is shown, never opened, run or followed.
-- **Nothing it can break.** Hiding or quitting the icon never touches the garage. Pausing from the
-  menu (phase 2) goes through the platform's own Administrator prompt, the same as
-  `garageai pause` today.
+- **Fixed actions only.** Open My garage (a fixed address), run `garageai doctor`, `pause`,
+  `resume` or `uninstall` in a terminal, open at login on/off, hide. Text from a file is shown,
+  never opened, run or followed.
+- **Nothing it does by itself.** Hiding or quitting the icon never touches the garage. Pause…,
+  Resume… and Uninstall GarageAI Door… (2026-12-29) only open a terminal with the ordinary command:
+  the operator confirms there and types the password. The icon never passes `--yes` or `--purge`.
 - **The login item is the user's own** (a LaunchAgent in `~/Library/LaunchAgents`, the user's
   `Run` key on Windows), visible in the system's login-items list and removed by
   `garageai tray --uninstall` and `garageai uninstall`.

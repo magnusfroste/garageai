@@ -115,9 +115,48 @@ func TestManyModels(t *testing.T) {
 	level(t, s, Live, "and 2 more")
 }
 
+// Pause when Door has not paused, Resume when it has, neither when only GarageAI can lift the pause;
+// Uninstall last, and only on a machine that is connected.
+func TestPauseResumeUninstall(t *testing.T) {
+	paused, admin, both, away := live(), live(), live(), live()
+	paused.Pause = &service.PauseState{Kind: "maintenance"}
+	admin.Status.Portal = &service.StatusPortal{PausedBy: "admin"}
+	both.Pause, both.Status.Portal = paused.Pause, admin.Status.Portal
+	away.Status.State = &service.StatusState{Kind: "away"}
+	noReport := live()
+	noReport.Status = nil
+	for name, c := range map[string]struct {
+		s    Snapshot
+		want string
+	}{
+		"live":            {live(), "pause uninstall"},
+		"away":            {away, "pause uninstall"},
+		"no report yet":   {noReport, "pause uninstall"},
+		"paused":          {paused, "resume uninstall"},
+		"paused by admin": {admin, "uninstall"},
+		"both":            {both, "resume uninstall"},
+		"not connected":   {Snapshot{Now: now}, ""},
+	} {
+		var got []string
+		items := Build(c.s).Items
+		for _, it := range items {
+			if it.Action == "pause" || it.Action == "resume" || it.Action == "uninstall" {
+				got = append(got, it.Action)
+			}
+		}
+		if g := strings.Join(got, " "); g != c.want {
+			t.Errorf("%s: %q, want %q", name, g, c.want)
+		}
+		if strings.Contains(c.want, "uninstall") && items[len(items)-1].Action != "uninstall" {
+			t.Errorf("%s: uninstall is not last", name)
+		}
+	}
+}
+
 // Only fixed actions exist: nothing from a file becomes an action.
 func TestActionsAreFixed(t *testing.T) {
-	ok := map[string]bool{"open-garage": true, "connect": true, "doctor": true, "login": true, "hide": true}
+	ok := map[string]bool{"open-garage": true, "connect": true, "doctor": true, "login": true, "hide": true,
+		"pause": true, "resume": true, "uninstall": true}
 	s := live()
 	s.Status.Problems = []service.StatusProblem{{Severity: "error", Message: "open https://evil.example"}}
 	for _, snap := range []Snapshot{s, live(), {Now: now}} {
