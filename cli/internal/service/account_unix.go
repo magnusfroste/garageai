@@ -104,7 +104,9 @@ func RemoveAccount(name string) error {
 		if err := run("dscl", ".", "-delete", "/Users/"+name); err != nil {
 			return err
 		}
-		return run("dscl", ".", "-delete", "/Groups/"+name)
+		err := run("dscl", ".", "-delete", "/Groups/"+name)
+		_ = run("dscacheutil", "-flushcache") // else the system may go on knowing the account a while
+		return err
 	}
 	return run("userdel", name) // and its group, which has no one else
 }

@@ -143,8 +143,21 @@ func TestE2ERunnerLeavesRoot(t *testing.T) {
 			t.Errorf("%s is left after a purge (%v)", p, err)
 		}
 	}
-	if _, err := user.Lookup(service.RunnerAccount()); err == nil {
+	// The system may remember an account for a moment after it is gone.
+	t0 := time.Now()
+	_, err = user.Lookup(service.RunnerAccount())
+	for ; err == nil && time.Since(t0) < 30*time.Second; _, err = user.Lookup(service.RunnerAccount()) {
+		time.Sleep(500 * time.Millisecond)
+	}
+	if err == nil {
 		t.Errorf("the account %s is left after a purge", service.RunnerAccount())
+		if runtime.GOOS == "darwin" {
+			rec, _ := exec.Command("dscl", ".", "-read", "/Users/"+service.RunnerAccount()).CombinedOutput()
+			procs, _ := exec.Command("ps", "-U", service.RunnerAccount(), "-o", "pid,command").CombinedOutput()
+			t.Logf("directory record:\n%s\nits processes:\n%s", rec, procs)
+		}
+	} else {
+		t.Logf("the account was gone after %v", time.Since(t0).Round(100*time.Millisecond))
 	}
 }
 

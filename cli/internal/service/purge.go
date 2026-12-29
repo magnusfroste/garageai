@@ -1,8 +1,10 @@
 package service
 
 import (
+	"fmt"
 	"io/fs"
 	"os"
+	"os/user"
 	"path/filepath"
 	"runtime"
 	"time"
@@ -40,11 +42,18 @@ func treeBytes(dir string) (n int64) {
 func Purge() error {
 	waitRunnerGone()
 	err := removeAll(append(runnerFiles(), logFiles()...))
-	if a := RunnerAccount(); a != "" {
-		_ = RemoveAccount(a) // it may not exist: a Runner that never left root
+	if a := RunnerAccount(); a != "" && accountExists(a) { // not there when Runner never left root
+		if e := RemoveAccount(a); e != nil && err == nil {
+			err = fmt.Errorf("the account %s is left: %w", a, e)
+		}
 	}
 	os.Remove(filepath.Dir(RunnerPath())) // only when empty
 	return err
+}
+
+func accountExists(name string) bool {
+	_, err := user.Lookup(name)
+	return err == nil
 }
 
 // removeAll deletes every path, links themselves and not what they point to, and returns the first error.
