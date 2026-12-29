@@ -136,6 +136,41 @@ jobs:
           ./garageai tray | grep -q "already"  # a second one only says so
           screencapture -x -R 0,0,1600,40 menubar.png
           kill $pid
+      - name: macOS menu bar after an update
+        # The binary under a running icon is replaced, as an update does. The icon must be shown
+        # again: v1.9.0 went on running, but its icon was gone (2026-12-29).
+        if: runner.os == 'macOS'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > icons.swift <<'E'
+          import CoreGraphics
+          // Status items are windows on layer 25, whichever process draws them.
+          let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
+          for w in all where (w["kCGWindowLayer"] as? Int) == 25 {
+            print(w["kCGWindowOwnerPID"] ?? "", w["kCGWindowOwnerName"] ?? "", w["kCGWindowBounds"].map { "\($0)".filter { !$0.isNewline } } ?? "")
+          }
+          E
+          swiftc -o icons icons.swift
+          dir=$HOME/tray-update; bin=$dir/garageai; mkdir -p "$dir"
+          pid() { launchctl print "gui/$(id -u)/eu.garageai.tray" | awk '$1=="pid" {print $3; exit}'; }
+          count() { ./icons | wc -l | tr -d ' '; }
+          put() { cp "$1" "$bin.new"; chmod +x "$bin.new"; mv "$bin.new" "$bin"; }   # as self-update does
+          CGO_ENABLED=0 go build -ldflags "-X main.version=ci-1" -o new1 .
+          CGO_ENABLED=0 go build -ldflags "-X main.version=ci-2" -o new2 .
+          gh release download bridge-v1.9.0 -p garageai-darwin-arm64 -O old
+          none=$(count); put old; "$bin" tray --install; sleep 8
+          shown=$(count); echo "icons: $none without ours, $shown with it"; ./icons
+          [ "$shown" -gt "$none" ]
+          for next in new1 new2; do   # from the released version, then from this one
+            before=$(pid); put $next
+            for i in $(seq 1 45); do sleep 2; [ "$(pid)" != "$before" ] && break; done
+            sleep 8; echo "after $next: pid $before -> $(pid), $(count) icons"; ./icons
+            screencapture -x -R 0,0,1600,40 "menubar-$next.png"
+            [ "$(count)" = "$shown" ] || { echo "the icon is not shown after the update"; exit 1; }
+            [ -n "$(pid)" ] && [ "$(pid)" != "$before" ]
+          done
+          "$bin" tray --uninstall
       - name: Windows notification area
         if: runner.os == 'Windows'
         shell: pwsh
@@ -158,7 +193,7 @@ jobs:
         if: always()
         with:
           name: tray-${{ runner.os }}
-          path: cli/menubar.png
+          path: cli/menubar*.png
 
   build:
     # One codebase, six binaries. Uploaded as an artifact for trying; no release yet.
