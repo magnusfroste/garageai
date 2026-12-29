@@ -13,7 +13,6 @@ import (
 	"net/netip"
 	"os"
 	"os/exec"
-	"os/user"
 	"path/filepath"
 	"runtime"
 	"strconv"
@@ -143,21 +142,18 @@ func TestE2ERunnerLeavesRoot(t *testing.T) {
 			t.Errorf("%s is left after a purge (%v)", p, err)
 		}
 	}
-	// The system may remember an account for a moment after it is gone.
-	t0 := time.Now()
-	_, err = user.Lookup(service.RunnerAccount())
-	for ; err == nil && time.Since(t0) < 30*time.Second; _, err = user.Lookup(service.RunnerAccount()) {
-		time.Sleep(500 * time.Millisecond)
+	// Asked in a new process: macOS answers user.Lookup from a cache inside this one.
+	if out, err := exec.Command("id", service.RunnerAccount()).CombinedOutput(); err == nil {
+		t.Errorf("the account %s is left after a purge: %s", service.RunnerAccount(), out)
 	}
-	if err == nil {
-		t.Errorf("the account %s is left after a purge", service.RunnerAccount())
-		if runtime.GOOS == "darwin" {
-			rec, _ := exec.Command("dscl", ".", "-read", "/Users/"+service.RunnerAccount()).CombinedOutput()
-			procs, _ := exec.Command("ps", "-U", service.RunnerAccount(), "-o", "pid,command").CombinedOutput()
-			t.Logf("directory record:\n%s\nits processes:\n%s", rec, procs)
+	if runtime.GOOS == "darwin" {
+		for _, rec := range []string{"/Users/", "/Groups/"} {
+			if out, err := exec.Command("dscl", ".", "-read", rec+service.RunnerAccount()).CombinedOutput(); err == nil {
+				t.Errorf("%s%s is left after a purge: %s", rec, service.RunnerAccount(), out)
+			} else if !strings.Contains(string(out), "eDSRecordNotFound") {
+				t.Errorf("dscl %s: %v %s", rec, err, out)
+			}
 		}
-	} else {
-		t.Logf("the account was gone after %v", time.Since(t0).Round(100*time.Millisecond))
 	}
 }
 
