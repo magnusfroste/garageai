@@ -143,14 +143,17 @@ usage:
       Every option can also be given as GARAGEAI_REGISTER_TOKEN, GARAGEAI_RUNTIME, ... in the environment.
   garageai doctor [--json]     what runs on this machine, what is wrong, and how to fix it
   garageai run [--once]        the heartbeat: report the runtime's models (the service runs this)
-  garageai uninstall           remove the heartbeat and Door's configuration
+  garageai uninstall [--keep-runner] [--purge]
+                               take the garage off the market and remove Door's services, Runner's too when Door
+                               installed it; --purge also deletes Runner's models, its account and the logs
   garageai install-service     make the heartbeat service run this version (the installer does this)
   garageai mcp                 Door's tools for your own AI agent (MCP over stdio)
   garageai tunnel              this garage's own tunnel to the gateway (the installed service runs this)
   garageai connect --runtime <kind> --port <n>
                                change the runtime or port of a linked garage (no new link; --relink to link again)
   garageai models              models the portal asked this garage to fetch or remove, and how that went
-  garageai runtime [install]   no runtime yet? whether Xyntetik Runner fits this machine, and install it as a service
+  garageai runtime [install|remove]
+                               no runtime yet? whether Xyntetik Runner fits this machine, and install it as a service
   garageai battery [serve|away]
                                on battery a garage is away for buyers and live again when plugged in; serve keeps it on the market
   garageai pause [--reason "redeploy"] [--for 15m]

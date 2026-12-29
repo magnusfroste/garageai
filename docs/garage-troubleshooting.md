@@ -210,6 +210,64 @@ The runtime manager (vLLM Panel) reports that the model failed to start or the c
 its reason is in the message. Open the panel for the log. Buyers are not routed here until the
 model serves again.
 
+## Taking a break, or leaving
+
+Four steps, from lightest to final. Tried on a MacBook (garage-m5) on 2026-12-29.
+
+| You want to | Do | Still running | Back again |
+|---|---|---|---|
+| Keep buyers away for a while | `garageai pause` | tunnel, runtime, heartbeat | `garageai resume`, on the market in under a minute |
+| Close the way in, and keep everything installed | pause, then turn the services off (below) | nothing of GarageAI's but the menu-bar icon | turn them on, then `garageai resume` |
+| Leave | `garageai uninstall` | your own runtime, if you had one | `garageai runtime install` if Door installed Runner, then `garageai connect` and choose the same garage |
+| Leave no trace | `garageai uninstall --purge`, then remove the garage under My garages | your own runtime, if you had one | install and connect as a new garage |
+
+**A pause stops buyers, not the tunnel.** Your own `mine/<garage>/...` address keeps working. To
+have nothing reach the machine, turn the services off too. It lasts through a restart.
+
+macOS, off and on:
+
+```sh
+for s in bridge tunnel runner; do sudo launchctl disable system/eu.garageai.$s; sudo launchctl bootout system/eu.garageai.$s; done
+for s in runner tunnel bridge; do sudo launchctl enable system/eu.garageai.$s; sudo launchctl bootstrap system /Library/LaunchDaemons/eu.garageai.$s.plist; done
+```
+
+Linux, off and on:
+
+```sh
+sudo systemctl disable --now garageai-bridge.timer garageai-tunnel garageai-runner
+sudo systemctl enable --now garageai-runner garageai-tunnel garageai-bridge.timer
+```
+
+`runner` is there only when Door installed Xyntetik Runner; an error about it is harmless
+otherwise. Turn the services on before you install a new version of Door. The pause is still there
+when they come back, so nothing is sold until `garageai resume`. If the first heartbeat goes out
+before the model has loaded, the portal says `no_runtime` until the next one.
+
+To check that nothing of GarageAI's runs (macOS and Linux), this prints nothing but perhaps the
+menu-bar icon (`garageai tray`):
+
+```sh
+ps -axo user,command | grep -i '[g]arageai'
+```
+
+**Three times `garageai` in macOS's list?** System Settings → General → Login Items & Extensions
+shows Door's background services by program name only: the tunnel (always running), the heartbeat
+(runs for a moment every 5 minutes, so mostly "Not running") and the menu-bar icon. `runner` is
+Xyntetik Runner. Leave the switches on; turning one off stops that service.
+
+**What uninstall does (since v1.9.1):** takes the garage off the market first, then removes the
+heartbeat, the tunnel, its key and account, Door's settings, the menu-bar icon, and Runner's
+service when Door installed it (`--keep-runner` leaves Runner serving on localhost for yourself).
+Ollama, vLLM and other runtimes of your own are not touched.
+
+**What it leaves:** Runner's program and downloaded models (often tens of GB; uninstall says how
+much and where), Runner's account, the logs in `/var/log/garageai-*.log`, and the `garageai`
+command. `--purge` deletes all of it but the command, which you delete yourself. The garage stays
+in the portal, as offline, until you remove it under My garages.
+
+**Before v1.9.1** uninstall left Runner running, on localhost only: `garageai runtime remove` stops
+it.
+
 ## No runtime yet: `garageai runtime`
 
 `garageai runtime` says whether Xyntetik Runner, a one-file engine, fits this machine and which

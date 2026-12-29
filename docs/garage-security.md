@@ -67,7 +67,7 @@ Door asks for your password once (`sudo`) because these things need administrato
    lines; file paths are reduced to file names.
 
 Door does not change your router, firewall, Docker or other software. `garageai uninstall`
-removes the services and Door's settings.
+removes the services and Door's settings, and Runner's service when Door installed it.
 
 ### What runs as administrator, and what does not
 
@@ -182,8 +182,13 @@ and turn it off again before resuming.
 
 ```bash
 garageai doctor      # tunnel, runtime, heartbeat: what works and what to fix
-garageai uninstall   # remove the heartbeat, the tunnel and Door's settings
+garageai pause       # no buyers; the tunnel stays up
+garageai uninstall   # off the market, then remove the services and Door's settings
 ```
+
+A pause does not close the tunnel. How to turn the services off for a while, what uninstall leaves
+on the disk and how to delete that too: [Taking a break, or
+leaving](garage-troubleshooting.md#taking-a-break-or-leaving).
 
 Stopping your runtime or shutting down the machine also takes your garage off the market
 within minutes. Nothing breaks; it comes back when the runtime is up again.

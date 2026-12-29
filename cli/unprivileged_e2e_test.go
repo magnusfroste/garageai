@@ -13,6 +13,7 @@ import (
 	"net/netip"
 	"os"
 	"os/exec"
+	"os/user"
 	"path/filepath"
 	"runtime"
 	"strconv"
@@ -130,6 +131,20 @@ func TestE2ERunnerLeavesRoot(t *testing.T) {
 	}
 	if !waitRunner(root.Port, time.Minute) || userOf(t, bin+" -hf") != "root" {
 		t.Error("Runner is not back as root")
+	}
+
+	// uninstall --purge: no program, models or account left.
+	service.RemoveRunner()
+	if err := service.Purge(); err != nil {
+		t.Error("purge:", err)
+	}
+	for _, p := range []string{bin, service.RunnerHome()} {
+		if _, err := os.Stat(p); !os.IsNotExist(err) {
+			t.Errorf("%s is left after a purge (%v)", p, err)
+		}
+	}
+	if _, err := user.Lookup(service.RunnerAccount()); err == nil {
+		t.Errorf("the account %s is left after a purge", service.RunnerAccount())
 	}
 }
 

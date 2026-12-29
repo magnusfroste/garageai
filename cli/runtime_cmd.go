@@ -146,6 +146,9 @@ func runtimeInstall(args []string) int {
 	fmt.Println("GarageAI Door " + version + " — install Xyntetik Runner " + runnerfit.Version)
 	fmt.Println()
 	a, p := assessThisMachine()
+	if model != "" {
+		a.Model.HF = "" // the operator chose one: do not show ours as if it were being installed
+	}
 	printAssessment(a)
 	fmt.Println()
 	switch {
@@ -213,17 +216,18 @@ func runtimeInstall(args []string) int {
 		return 1
 	}
 	fmt.Printf("  ✓ Runner runs as a service and fetches %s (checked against the Hub's SHA-256).\n", model)
-	fmt.Println("    The first start downloads the model; this can take a while. Waiting for it to answer...")
+	fmt.Println("    The first start downloads the model, unless it is here already. Waiting for it to answer...")
 
 	deadline := time.Now().Add(60 * time.Minute)
-	last := time.Time{}
+	last := time.Now()
+	had := dirSize(service.RunnerHome()) // models from before: not part of this download
 	for !runnerAnswers(port) {
 		if time.Now().After(deadline) {
 			fmt.Println("  · Still not answering after an hour. It keeps going in the background: check with garageai runtime")
 			return 0
 		}
 		if time.Since(last) > 30*time.Second {
-			fmt.Printf("    ... %.1f GB downloaded\n", float64(dirSize(service.RunnerHome()))/(1<<30))
+			fmt.Println("    ... " + startProgress(had, dirSize(service.RunnerHome())))
 			last = time.Now()
 		}
 		time.Sleep(5 * time.Second)
@@ -246,6 +250,15 @@ func runtimeInstall(args []string) int {
 		fmt.Println("  Next: connect this machine to GarageAI:  garageai connect")
 	}
 	return 0
+}
+
+// startProgress says what Runner is doing before it answers. A MacBook that had the model from
+// before was told "37.0 GB downloaded" while Runner only loaded it (garage-m5, 2026-12-29).
+func startProgress(before, now int64) string {
+	if gb := float64(now-before) / (1 << 30); gb >= 0.05 {
+		return fmt.Sprintf("%.1f GB downloaded", gb)
+	}
+	return "loading the model"
 }
 
 func validHF(s string) bool {

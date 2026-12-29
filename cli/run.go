@@ -214,10 +214,34 @@ func nonEmpty(m map[string]int) map[string]int {
 	return m
 }
 
-// uninstall removes the heartbeat and tunnel services and Door's configuration. The runtime
-// stays; the garage is removed under My garages in the portal.
+// uninstallOptions: what `garageai uninstall` is asked to do.
+type uninstallOptions struct{ yes, keepRunner, purge bool }
+
+func parseUninstall(args []string) (o uninstallOptions, ok bool) {
+	for _, a := range args {
+		switch a {
+		case "--yes", "-y":
+			o.yes = true
+		case "--keep-runner":
+			o.keepRunner = true
+		case "--purge":
+			o.purge = true
+		default:
+			return o, false
+		}
+	}
+	return o, !(o.keepRunner && o.purge)
+}
+
+// uninstall takes the garage off the market and removes Door's services and configuration, and
+// Runner's service when Door installed it. A runtime of the operator's own is not touched. Runner's
+// models and the logs stay unless --purge; the garage itself is removed in the portal.
 func uninstall(args []string) int {
-	yes := len(args) > 0 && (args[0] == "--yes" || args[0] == "-y")
+	o, ok := parseUninstall(args)
+	if !ok {
+		fmt.Fprintln(os.Stderr, "usage: garageai uninstall [--yes] [--keep-runner | --purge]")
+		return 2
+	}
 	if !isAdmin() {
 		_ = tray.RemoveLoginItem(true) // the icon is the operator's: removed in their half
 		return asRootSimple("uninstall", args)
@@ -225,8 +249,19 @@ func uninstall(args []string) int {
 	if runtime.GOOS == "windows" {
 		_ = tray.RemoveLoginItem(true)
 	}
-	fmt.Println("This removes Door's heartbeat, its tunnel and its configuration. Your runtime and models are not touched.")
-	if !yes {
+	runner, _ := service.RunnerInstalled()
+	stopRunner := (runner && !o.keepRunner) || o.purge
+	gb := service.RunnerDiskGB()
+	fmt.Println("This takes the garage off the market and removes Door's heartbeat, its tunnel and its configuration.")
+	switch {
+	case o.purge:
+		fmt.Printf("It also deletes Runner, its downloaded models (%.0f GB), its account and the logs.\n", gb)
+	case stopRunner:
+		fmt.Println("It also stops Runner, which Door installed. Its models stay on disk. (--keep-runner leaves it running for yourself.)")
+	default:
+		fmt.Println("Your runtime and models are not touched.")
+	}
+	if !o.yes {
 		fmt.Print("Continue? [y/N] ")
 		var a string
 		fmt.Scanln(&a)
@@ -235,11 +270,58 @@ func uninstall(args []string) int {
 			return 1
 		}
 	}
+	leaveMarket()
 	service.Remove()
 	service.RemoveLegacyScriptHeartbeat()
-	fmt.Println("  ✓ Heartbeat and tunnel removed. The garage shows as offline on GarageAI after 15 minutes.")
-	fmt.Println("  Finally, remove the garage under My garages in the portal.")
+	fmt.Println("  ✓ Heartbeat and tunnel removed. Nothing reaches this machine through GarageAI any more.")
+	if stopRunner {
+		service.RemoveRunner()
+		fmt.Println("  ✓ Runner stopped and its service removed.")
+	}
+	if o.purge {
+		if err := service.Purge(); err != nil {
+			fmt.Fprintln(os.Stderr, "  ✗ Not everything could be deleted:", err)
+			return 1
+		}
+		fmt.Println("  ✓ Runner, its models, its account and the logs deleted.")
+	} else if gb >= 0.1 {
+		fmt.Printf("  · Runner's models are still in %s (%.0f GB): the same model is not downloaded again.\n", service.RunnerHome(), gb)
+		fmt.Println("    garageai uninstall --purge deletes them.")
+	}
+	if self, err := os.Executable(); err == nil {
+		fmt.Printf("  · The garageai command itself stays: delete %s if you do not want it.\n", self)
+	}
+	fmt.Println("  Not coming back? Remove the garage under My garages in the portal.")
 	return 0
+}
+
+// drainTime is what the portal needed to take a garage out of routing after a pause (14 s for
+// garage-m5, 2026-12-29).
+const drainTime = 15 * time.Second
+
+// leaveMarket tells the portal that this garage stops, before the tunnel goes. Without it buyers
+// were still sent to garage-m5 for a minute or two after its tunnel was gone (2026-12-29). Best
+// effort: an unreachable portal must not stand in the way of an uninstall.
+func leaveMarket() {
+	cfg, err := service.Load()
+	if err != nil || cfg.RegisterToken == "" {
+		return
+	}
+	if err := service.SavePauseState(service.PauseState{Kind: "maintenance", Reason: "Door uninstalled", Since: time.Now().UTC()}); err != nil {
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	models, contexts := inventory(cfg)
+	_, err = portal.New(cfg.RegisterURL, cfg.RegisterToken).Heartbeat(ctx, portal.Registration{Name: cfg.Name, Port: cfg.Port, Runtime: cfg.Runtime,
+		Models: models, Contexts: nonEmpty(contexts), RuntimeAPIKey: cfg.RuntimeAPIKey, Agent: agent(cfg), MachineID: machine.ID()})
+	if err != nil {
+		fmt.Println("  · Could not tell the portal; the garage shows as offline after 15 minutes.")
+		return
+	}
+	fmt.Println("  Taking the garage off the market...")
+	time.Sleep(drainTime)
+	fmt.Println("  ✓ Buyers are sent elsewhere.")
 }
 
 // installService makes the heartbeat service run this binary: a root-only copy of it, and the

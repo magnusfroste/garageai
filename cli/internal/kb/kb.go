@@ -76,6 +76,10 @@ func Explain(code string) []Section {
 
 var word = regexp.MustCompile(`[a-z0-9_]{3,}`)
 
+// maxPerWord caps what one word can add to a section's score: without it a long section that repeats
+// a common word (garageai, runtime) outranks the short one that answers the question.
+const maxPerWord = 3
+
 // Search ranks sections by how many of the query's words they contain (title words count double).
 func Search(query string, limit int) []Section {
 	terms := word.FindAllString(strings.ToLower(query), -1)
@@ -88,7 +92,7 @@ func Search(query string, limit int) []Section {
 		title, body := strings.ToLower(s.Title), strings.ToLower(s.Body)
 		score := 0
 		for _, t := range terms {
-			score += 2*strings.Count(title, t) + strings.Count(body, t)
+			score += min(2*strings.Count(title, t)+strings.Count(body, t), maxPerWord)
 		}
 		if score > 0 {
 			hits = append(hits, hit{s, score})
