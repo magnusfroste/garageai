@@ -15,7 +15,8 @@ type binWatch struct {
 	next time.Time
 }
 
-// restartEnv marks an icon started by the one it replaces: it waits for the old one's lock.
+// restartEnv marks an icon started by the one it replaces: on Windows it waits for the old one's
+// lock, on macOS it starts itself again in a new process (run_darwin.go).
 const restartEnv = "GARAGEAI_TRAY_RESTART"
 
 func newBinWatch(path string) *binWatch {

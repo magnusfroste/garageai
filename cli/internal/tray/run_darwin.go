@@ -3,9 +3,12 @@
 package tray
 
 import (
+	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"runtime"
+	"strings"
 	"syscall"
 	"time"
 
@@ -57,6 +60,11 @@ var dimmed = map[Level]bool{NotConnected: true, Paused: true, Offline: true}
 
 // Run shows the item and returns only on error; quitting ends the process.
 func Run(version string) error {
+	if os.Getenv(restartEnv) == "1" {
+		// Door before v1.9.1 put this binary in the old icon's process, where it would not be shown.
+		os.Unsetenv(restartEnv)
+		fmt.Fprintln(os.Stderr, "GarageAI icon: could not start in a new process:", startFresh(binary()))
+	}
 	unlock, err := lockWait()
 	if err != nil {
 		return err
@@ -185,11 +193,11 @@ func (u *darwinUI) click(i int) {
 	u.refresh()
 }
 
-// restart replaces this process with the new binary (same pid, so launchd keeps its login item).
-// On failure the icon goes on as it is and stops watching.
+// restart hands over to the updated binary in a new process and ends this one. On failure the icon
+// goes on as it is and stops watching.
 func (u *darwinUI) restart() {
 	u.unlock()
-	err := syscall.Exec(u.watch.path, []string{u.watch.path, "tray"}, append(os.Environ(), restartEnv+"=1"))
+	err := startFresh(u.watch.path)
 	fmt.Fprintln(os.Stderr, "GarageAI icon: could not start the updated binary:", err)
 	u.watch.fi = nil
 	if unlock, err := lock(); err == nil {
@@ -197,4 +205,25 @@ func (u *darwinUI) restart() {
 	} else {
 		u.unlock = func() {}
 	}
+}
+
+// startFresh starts the icon in a new process and returns only when that failed. A new process,
+// not exec in this one: macOS ties the menu bar to the process, and after an exec the icon runs
+// without being shown (garage-m5, 2026-12-29). The login item is restarted by launchd.
+func startFresh(path string) error {
+	if os.Getenv("XPC_SERVICE_NAME") == loginLabel {
+		out, err := exec.Command("launchctl", "kickstart", "-k", fmt.Sprintf("gui/%d/%s", os.Getuid(), loginLabel)).CombinedOutput()
+		if err != nil {
+			return fmt.Errorf("launchctl kickstart: %v: %s", err, strings.TrimSpace(string(out)))
+		}
+		time.Sleep(10 * time.Second) // launchd ends this process
+		return errors.New("launchd did not restart the icon")
+	}
+	c := exec.Command(path, "tray")
+	c.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+	if err := c.Start(); err != nil {
+		return err
+	}
+	os.Exit(0)
+	return nil
 }
